@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>"Autumn Thoughts" (Tian Jing Sha) Poetry Imagery &amp; Concept Map Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- WordCloud2.js 1.2.2 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+
+  <style>
+    :root {
+      --bg-parchment: #F4EFE6;
+      --dot-ink: #D5CBB8;
+      --timber-dark: #2B2118;
+      --tab-active: #3E3228;
+      --bronze: #8C6D46;
+      --jade: #4A6B5D;
+      --jade-dark: #385347;
+      --terracotta: #9C6644;
+      --terracotta-dark: #7F4F24;
+      --crimson-umber: #8C4A3C;
+      --crimson-umber-dark: #7A3528;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4EFE6;
+      background-image: radial-gradient(#D5CBB8 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: #2B2118;
+    }
+
+    .font-serif-literary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .parchment-card {
+      background-color: rgba(255, 253, 248, 0.96);
+      border: 1px solid #D9CEBC;
+      box-shadow: 0 4px 20px rgba(43, 33, 24, 0.07);
+    }
+
+    .ink-border {
+      border-color: #CBBBA4;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE8DC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B9A890;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C6D46;
+    }
+
+    /* SVG Live Concept Map typography */
+    .svg-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .svg-body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Dark Timber Header -->
+  <header class="sticky top-0 z-40 bg-[#2B2118] text-[#F9F5EE] shadow-lg border-b border-[#4A3B2D]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand / Seal & Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-lg bg-[#8C4A3C] border-2 border-[#D4A373] flex items-center justify-center shadow-inner shrink-0 transform -rotate-2">
+          <span class="font-serif-literary font-bold text-sm tracking-wider uppercase text-[#FFFDF9]">Verse</span>
+        </div>
+        <div>
+          <h1 class="font-serif-literary text-xl sm:text-2xl font-bold tracking-wide text-[#FFFDF9] leading-tight">
+            "Autumn Thoughts" (Tian Jing Sha) Poetry Studio
+          </h1>
+          <p class="text-xs sm:text-sm text-[#D7C9B8] mt-0.5">
+            Ma Zhiyuan (Yuan Dynasty) &nbsp;|&nbsp; 4-Act Imagery Concept Map &times; AI Art Prompts &times; Class Word Cloud
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Mode Switcher -->
+      <div class="flex items-center gap-2 self-start lg:self-auto bg-[#1F1711] p-1 rounded-xl border border-[#4A3B2D]">
+        <button
+          id="btn-mode-student"
+          onclick="switchMode('student')"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-[#8C6D46] text-white shadow"
+        >
+          <i class="fa-solid fa-feather-pointed"></i>
+          <span>Student Studio</span>
+        </button>
+        <button
+          id="btn-mode-teacher"
+          onclick="switchMode('teacher')"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-[#D7C9B8] hover:text-white"
+        >
+          <i class="fa-solid fa-cloud"></i>
+          <span>Class 4-Act Word Cloud</span>
+          <span id="class-count-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-[#8C4A3C] text-white font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: STUDENT STUDIO                                    -->
+    <!-- ========================================================= -->
+    <div id="view-student" class="space-y-6">
+
+      <!-- Top Live Concept Map Card -->
+      <section class="parchment-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 pb-4 border-b border-[#E3D8C6]">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFE6D8] text-[#6B5035] text-xs font-semibold">
+              <i class="fa-solid fa-compass-drafting"></i>
+              <span>Interactive Concept Blueprint</span>
+            </div>
+            <h2 class="font-serif-literary text-2xl sm:text-3xl font-bold text-[#2B2118]">
+              Mission: Build Your Own "Autumn Thoughts" Poetic Concept Map
+            </h2>
+            <p class="font-serif-literary italic text-base sm:text-lg text-[#5C4938] leading-relaxed">
+              Ma Zhiyuan: "Withered vines, old trees, dusk crows; Small bridge, flowing stream, cottage homes; Ancient road, west wind, gaunt horse. Setting sun sinks west, a heartbroken traveler at world's end."
+            </p>
+          </div>
+
+          <!-- Top Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              onclick="openZoomModal()"
+              class="px-3.5 py-2 rounded-xl bg-[#3E3228] hover:bg-[#2B2118] text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm"
+            >
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Zoom Preview</span>
+            </button>
+            <button
+              onclick="fillDemoData()"
+              class="px-3.5 py-2 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Fill Sample Work</span>
+            </button>
+            <button
+              onclick="clearAllInputs()"
+              class="px-3.5 py-2 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C1] text-[#5C4938] border border-[#CBBBA4] text-xs sm:text-sm font-medium transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Clear All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Interactive SVG Container -->
+        <div
+          id="conceptMapContainer"
+          onclick="openZoomModal()"
+          title="Click to zoom in or download live SVG"
+          class="mt-4 w-full overflow-x-auto bg-[#FAF6EE] border border-[#D6C7B2] rounded-xl p-2 sm:p-3 cursor-zoom-in hover:border-[#8C6D46] transition shadow-inner"
+        >
+          <svg id="liveConceptSvg" viewBox="0 0 920 520" class="w-full h-auto min-w-[760px] select-none">
+            <defs>
+              <radialGradient id="parchmentGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#FFFDF9" />
+                <stop offset="100%" stop-color="#F5EDE0" />
+              </radialGradient>
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2B2118" flood-opacity="0.1" />
+              </filter>
+            </defs>
+
+            <!-- Outer Parchment Frame -->
+            <rect x="6" y="6" width="908" height="508" rx="14" fill="url(#parchmentGlow)" stroke="#B89F82" stroke-width="2" />
+            <rect x="13" y="13" width="894" height="494" rx="10" fill="none" stroke="#D9CBB6" stroke-width="1" stroke-dasharray="4 3" />
+
+            <!-- Creator Label Top-Right -->
+            <text id="svg-creator-label" x="892" y="30" text-anchor="end" fill="#6E5744" font-size="11.5" font-weight="600" class="svg-body">
+              Creator: (Not entered)
+            </text>
+
+            <!-- Four Ink-Wash Branches radiating from center (460, 260) -->
+            <path d="M 390 235 Q 335 190 295 165" fill="none" stroke="#8C6D46" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 530 235 Q 585 190 625 165" fill="none" stroke="#4A6B5D" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 390 285 Q 335 330 295 355" fill="none" stroke="#9C6644" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 530 285 Q 585 330 625 355" fill="none" stroke="#8C4A3C" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Center Circle: Autumn Thoughts -->
+            <circle cx="460" cy="260" r="74" fill="#2B2118" stroke="#8C6D46" stroke-width="3" filter="url(#softShadow)" />
+            <circle cx="460" cy="260" r="66" fill="none" stroke="#B89F82" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="460" y="253" text-anchor="middle" fill="#FFFDF9" font-size="19" font-weight="700" class="svg-title">
+              Autumn Thoughts
+            </text>
+            <text x="460" y="276" text-anchor="middle" fill="#D9C5AD" font-size="12.5" font-style="italic" class="svg-title">
+              (Tian Jing Sha)
+            </text>
+            <text x="460" y="295" text-anchor="middle" fill="#D4A373" font-size="9.5" class="svg-body">
+              4-Act Imagery Map
+            </text>
+
+            <!-- ================= ACT I (TOP-LEFT) ================= -->
+            <g transform="translate(24, 38)">
+              <rect x="0" y="0" width="335" height="205" rx="10" fill="#FFFDF9" stroke="#8C6D46" stroke-width="1.8" filter="url(#softShadow)" />
+              <rect x="0" y="0" width="335" height="28" rx="10" fill="#8C6D46" />
+              <rect x="0" y="18" width="335" height="10" fill="#8C6D46" />
+              <text x="12" y="18" fill="#FFFDF9" font-size="11.5" font-weight="700" class="svg-body">
+                Act I: Withered Vines, Old Trees, Dusk Crows
+              </text>
+
+              <!-- Item 1: Withered Vines -->
+              <rect x="10" y="35" width="315" height="30" rx="5" fill="#F8F3EA" stroke="#DFD3C0" />
+              <text x="18" y="48" fill="#6B5035" font-size="10" font-weight="700" class="svg-body">Withered Vines:</text>
+              <text id="svg-kuten" x="102" y="48" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-kuten-2" x="18" y="60" fill="#4A3B2D" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 2: Old Trees -->
+              <rect x="10" y="70" width="315" height="30" rx="5" fill="#F8F3EA" stroke="#DFD3C0" />
+              <text x="18" y="83" fill="#6B5035" font-size="10" font-weight="700" class="svg-body">Old Trees:</text>
+              <text id="svg-laoshu" x="74" y="83" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-laoshu-2" x="18" y="95" fill="#4A3B2D" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 3: Dusk Crows -->
+              <rect x="10" y="105" width="315" height="30" rx="5" fill="#F8F3EA" stroke="#DFD3C0" />
+              <text x="18" y="118" fill="#6B5035" font-size="10" font-weight="700" class="svg-body">Dusk Crows:</text>
+              <text id="svg-hunya" x="84" y="118" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-hunya-2" x="18" y="130" fill="#4A3B2D" font-size="9.5" class="svg-body"></text>
+
+              <!-- Summary: Act I Mood & Meaning -->
+              <rect x="10" y="141" width="315" height="55" rx="6" fill="#F3E9D8" stroke="#CBB697" />
+              <text x="18" y="155" fill="#5C4026" font-size="10" font-weight="700" class="svg-body">Act I Mood &amp; Meaning:</text>
+              <text id="svg-scene1-overall-1" x="18" y="170" fill="#2B2118" font-size="10" class="svg-body">Describe the overarching atmosphere...</text>
+              <text id="svg-scene1-overall-2" x="18" y="184" fill="#2B2118" font-size="10" class="svg-body"></text>
+            </g>
+
+            <!-- ================= ACT II (TOP-RIGHT) ================= -->
+            <g transform="translate(561, 38)">
+              <rect x="0" y="0" width="335" height="205" rx="10" fill="#FFFDF9" stroke="#4A6B5D" stroke-width="1.8" filter="url(#softShadow)" />
+              <rect x="0" y="0" width="335" height="28" rx="10" fill="#4A6B5D" />
+              <rect x="0" y="18" width="335" height="10" fill="#4A6B5D" />
+              <text x="12" y="18" fill="#FFFDF9" font-size="11.5" font-weight="700" class="svg-body">
+                Act II: Small Bridge, Flowing Stream, Cottage
+              </text>
+
+              <!-- Item 1: Small Bridge -->
+              <rect x="10" y="35" width="315" height="30" rx="5" fill="#F2F6F4" stroke="#C8D6CF" />
+              <text x="18" y="48" fill="#385347" font-size="10" font-weight="700" class="svg-body">Small Bridge:</text>
+              <text id="svg-xiaoqiao" x="88" y="48" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-xiaoqiao-2" x="18" y="60" fill="#385347" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 2: Flowing Stream -->
+              <rect x="10" y="70" width="315" height="30" rx="5" fill="#F2F6F4" stroke="#C8D6CF" />
+              <text x="18" y="83" fill="#385347" font-size="10" font-weight="700" class="svg-body">Flowing Stream:</text>
+              <text id="svg-liushui" x="102" y="83" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-liushui-2" x="18" y="95" fill="#385347" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 3: Cottage Homes -->
+              <rect x="10" y="105" width="315" height="30" rx="5" fill="#F2F6F4" stroke="#C8D6CF" />
+              <text x="18" y="118" fill="#385347" font-size="10" font-weight="700" class="svg-body">Cottage Homes:</text>
+              <text id="svg-renjia" x="102" y="118" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-renjia-2" x="18" y="130" fill="#385347" font-size="9.5" class="svg-body"></text>
+
+              <!-- Summary: Act II Contrast & Meaning -->
+              <rect x="10" y="141" width="315" height="55" rx="6" fill="#E6EFEA" stroke="#AFC4B9" />
+              <text x="18" y="155" fill="#2D453B" font-size="10" font-weight="700" class="svg-body">Act II Contrast &amp; Meaning:</text>
+              <text id="svg-scene2-overall-1" x="18" y="170" fill="#2B2118" font-size="10" class="svg-body">Describe the warm contrast...</text>
+              <text id="svg-scene2-overall-2" x="18" y="184" fill="#2B2118" font-size="10" class="svg-body"></text>
+            </g>
+
+            <!-- ================= ACT III (BOTTOM-LEFT) ================= -->
+            <g transform="translate(24, 277)">
+              <rect x="0" y="0" width="335" height="205" rx="10" fill="#FFFDF9" stroke="#9C6644" stroke-width="1.8" filter="url(#softShadow)" />
+              <rect x="0" y="0" width="335" height="28" rx="10" fill="#9C6644" />
+              <rect x="0" y="18" width="335" height="10" fill="#9C6644" />
+              <text x="12" y="18" fill="#FFFDF9" font-size="11.5" font-weight="700" class="svg-body">
+                Act III: Ancient Road, West Wind, Gaunt Horse
+              </text>
+
+              <!-- Item 1: Ancient Road -->
+              <rect x="10" y="35" width="315" height="30" rx="5" fill="#F9F3EE" stroke="#E0CFC2" />
+              <text x="18" y="48" fill="#7F4F24" font-size="10" font-weight="700" class="svg-body">Ancient Road:</text>
+              <text id="svg-gudao" x="92" y="48" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-gudao-2" x="18" y="60" fill="#7F4F24" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 2: West Wind -->
+              <rect x="10" y="70" width="315" height="30" rx="5" fill="#F9F3EE" stroke="#E0CFC2" />
+              <text x="18" y="83" fill="#7F4F24" font-size="10" font-weight="700" class="svg-body">West Wind:</text>
+              <text id="svg-xifeng" x="78" y="83" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-xifeng-2" x="18" y="95" fill="#7F4F24" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 3: Gaunt Horse -->
+              <rect x="10" y="105" width="315" height="30" rx="5" fill="#F9F3EE" stroke="#E0CFC2" />
+              <text x="18" y="118" fill="#7F4F24" font-size="10" font-weight="700" class="svg-body">Gaunt Horse:</text>
+              <text id="svg-shouma" x="88" y="118" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-shouma-2" x="18" y="130" fill="#7F4F24" font-size="9.5" class="svg-body"></text>
+
+              <!-- Summary: Act III Journey & Mood -->
+              <rect x="10" y="141" width="315" height="55" rx="6" fill="#F3E6DC" stroke="#D1B7A3" />
+              <text x="18" y="155" fill="#6E421D" font-size="10" font-weight="700" class="svg-body">Act III Journey &amp; Mood:</text>
+              <text id="svg-scene3-overall-1" x="18" y="170" fill="#2B2118" font-size="10" class="svg-body">Describe the traveler's hardship...</text>
+              <text id="svg-scene3-overall-2" x="18" y="184" fill="#2B2118" font-size="10" class="svg-body"></text>
+            </g>
+
+            <!-- ================= ACT IV (BOTTOM-RIGHT) ================= -->
+            <g transform="translate(561, 277)">
+              <rect x="0" y="0" width="335" height="205" rx="10" fill="#FFFDF9" stroke="#8C4A3C" stroke-width="1.8" filter="url(#softShadow)" />
+              <rect x="0" y="0" width="335" height="28" rx="10" fill="#8C4A3C" />
+              <rect x="0" y="18" width="335" height="10" fill="#8C4A3C" />
+              <text x="12" y="18" fill="#FFFDF9" font-size="11.5" font-weight="700" class="svg-body">
+                Act IV: Setting Sun, Heartbroken Traveler
+              </text>
+
+              <!-- Item 1: Setting Sun -->
+              <rect x="10" y="36" width="315" height="44" rx="5" fill="#FAF1EF" stroke="#E2C7C1" />
+              <text x="18" y="50" fill="#7A3528" font-size="10" font-weight="700" class="svg-body">Setting Sun (Sinks West):</text>
+              <text id="svg-xiyang" x="148" y="50" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-xiyang-2" x="18" y="66" fill="#7A3528" font-size="9.5" class="svg-body"></text>
+
+              <!-- Item 2: Heartbroken Traveler -->
+              <rect x="10" y="86" width="315" height="46" rx="5" fill="#FAF1EF" stroke="#E2C7C1" />
+              <text x="18" y="100" fill="#7A3528" font-size="10" font-weight="700" class="svg-body">Heartbroken Traveler:</text>
+              <text id="svg-duanchang" x="134" y="100" fill="#2B2118" font-size="10" class="svg-body">Awaiting reflection...</text>
+              <text id="svg-duanchang-2" x="18" y="116" fill="#7A3528" font-size="9.5" class="svg-body"></text>
+
+              <!-- Summary: Core Theme & Emotion -->
+              <rect x="10" y="139" width="315" height="57" rx="6" fill="#F4E3DF" stroke="#D4AEA6" />
+              <text x="18" y="153" fill="#6E2D21" font-size="10" font-weight="700" class="svg-body">Core Theme &amp; Emotion:</text>
+              <text id="svg-scene4-overall-1" x="18" y="168" fill="#2B2118" font-size="10" class="svg-body">Synthesize the poem's central grief...</text>
+              <text id="svg-scene4-overall-2" x="18" y="183" fill="#2B2118" font-size="10" class="svg-body"></text>
+            </g>
+          </svg>
+        </div>
+        <p class="text-xs text-[#735C49] mt-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-info text-[#8C6D46]"></i>
+          <span>Tip: Every word you type below immediately updates this concept map. Click the map anytime to open the full-screen preview.</span>
+        </p>
+      </section>
+
+      <!-- Step 1: Creator Information -->
+      <section class="parchment-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 border-b border-[#E3D8C6] pb-3 mb-4">
+          <span class="w-7 h-7 rounded-full bg-[#2B2118] text-[#FFFDF9] text-xs font-bold flex items-center justify-center">1</span>
+          <h2 class="font-serif-literary text-xl sm:text-2xl font-bold text-[#2B2118]">Step 1: Creator Information</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="student-id" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4938] mb-1.5">
+              Class &amp; Seat / Student ID
+            </label>
+            <input
+              type="text"
+              id="student-id"
+              oninput="updateLiveSvg()"
+              placeholder="e.g., 801-05"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#CBBBA4] bg-white text-sm text-[#2B2118] focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+            />
+          </div>
+          <div>
+            <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-[#5C4938] mb-1.5">
+              Student Name
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              oninput="updateLiveSvg()"
+              placeholder="Enter your full name"
+              class="w-full px-4 py-2.5 rounded-xl border border-[#CBBBA4] bg-white text-sm text-[#2B2118] focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Four-Act Imagery & Atmosphere Exploration -->
+      <section class="parchment-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#E3D8C6] pb-3 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-[#2B2118] text-[#FFFDF9] text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-serif-literary text-xl sm:text-2xl font-bold text-[#2B2118]">
+              Step 2: Four-Act Imagery &amp; Atmosphere Exploration
+            </h2>
+          </div>
+
+          <!-- Completion Tracker -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#EFE6D8] border border-[#D4C4AD] text-xs font-semibold text-[#4A3B2D]">
+            <i class="fa-solid fa-list-check text-[#4A6B5D]"></i>
+            <span id="completion-tracker">Completed: 0 / 15 fields</span>
+          </div>
+        </div>
+
+        <!-- 4 Act Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6" role="tablist">
+          <button
+            id="act-tab-0"
+            onclick="switchActTab(0)"
+            class="text-left p-3.5 rounded-xl border transition-all bg-[#3E3228] text-[#FFFDF9] border-[#3E3228] shadow"
+          >
+            <div class="text-xs font-bold uppercase tracking-wider text-[#D4A373]">Act I &middot; Desolate Woods</div>
+            <div class="font-serif-literary text-base font-semibold mt-0.5">Withered Vines, Old Trees, Dusk Crows</div>
+          </button>
+
+          <button
+            id="act-tab-1"
+            onclick="switchActTab(1)"
+            class="text-left p-3.5 rounded-xl border transition-all bg-[#F8F3EA] hover:bg-[#EFE6D8] text-[#2B2118] border-[#CBBBA4]"
+          >
+            <div class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Act II &middot; Warm Contrast</div>
+            <div class="font-serif-literary text-base font-semibold mt-0.5">Small Bridge, Flowing Stream, Cottage</div>
+          </button>
+
+          <button
+            id="act-tab-2"
+            onclick="switchActTab(2)"
+            class="text-left p-3.5 rounded-xl border transition-all bg-[#F8F3EA] hover:bg-[#EFE6D8] text-[#2B2118] border-[#CBBBA4]"
+          >
+            <div class="text-xs font-bold uppercase tracking-wider text-[#9C6644]">Act III &middot; Arduous Journey</div>
+            <div class="font-serif-literary text-base font-semibold mt-0.5">Ancient Road, West Wind, Gaunt Horse</div>
+          </button>
+
+          <button
+            id="act-tab-3"
+            onclick="switchActTab(3)"
+            class="text-left p-3.5 rounded-xl border transition-all bg-[#F8F3EA] hover:bg-[#EFE6D8] text-[#2B2118] border-[#CBBBA4]"
+          >
+            <div class="text-xs font-bold uppercase tracking-wider text-[#8C4A3C]">Act IV &middot; Climax &amp; Pathos</div>
+            <div class="font-serif-literary text-base font-semibold mt-0.5">Setting Sun, Heartbroken Traveler</div>
+          </button>
+        </div>
+
+        <!-- Act Panels Container -->
+        <div id="act-panels-container"></div>
+
+        <!-- Previous / Next Act Navigation + Step Dots -->
+        <div class="mt-6 pt-4 border-t border-[#E3D8C6] flex items-center justify-between">
+          <button
+            id="btn-prev-act"
+            onclick="navigateAct(-1)"
+            disabled
+            class="px-4 py-2 rounded-xl border border-[#CBBBA4] bg-[#F8F3EA] hover:bg-[#EFE6D8] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-[#2B2118] transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Previous Act</span>
+          </button>
+
+          <!-- Step Indicator Dots -->
+          <div class="flex items-center gap-2.5" aria-label="Act step indicator">
+            <button onclick="switchActTab(0)" id="step-dot-0" class="w-3 h-3 rounded-full bg-[#3E3228] ring-4 ring-[#D9CBB6] transition-all" title="Act I"></button>
+            <button onclick="switchActTab(1)" id="step-dot-1" class="w-2.5 h-2.5 rounded-full bg-[#CBBBA4] hover:bg-[#8C6D46] transition-all" title="Act II"></button>
+            <button onclick="switchActTab(2)" id="step-dot-2" class="w-2.5 h-2.5 rounded-full bg-[#CBBBA4] hover:bg-[#8C6D46] transition-all" title="Act III"></button>
+            <button onclick="switchActTab(3)" id="step-dot-3" class="w-2.5 h-2.5 rounded-full bg-[#CBBBA4] hover:bg-[#8C6D46] transition-all" title="Act IV"></button>
+          </div>
+
+          <button
+            id="btn-next-act"
+            onclick="navigateAct(1)"
+            class="px-4 py-2 rounded-xl bg-[#3E3228] hover:bg-[#2B2118] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white transition flex items-center gap-2"
+          >
+            <span>Next Act</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Generate Concept Map & Export Results -->
+      <section class="parchment-card rounded-2xl p-5 sm:p-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-[#E3D8C6] pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-[#2B2118] text-[#FFFDF9] text-xs font-bold flex items-center justify-center">3</span>
+            <div>
+              <h2 class="font-serif-literary text-xl sm:text-2xl font-bold text-[#2B2118]">
+                Step 3: Generate Concept Map &amp; Export Results
+              </h2>
+              <p class="text-xs text-[#6E5744]">Render high-resolution concept map, assemble AI art prompts, and submit to GitHub Drive or Class Word Cloud.</p>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              onclick="generateMindMap()"
+              class="px-4 py-2.5 rounded-xl bg-[#8C4A3C] hover:bg-[#7A3528] text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-palette"></i>
+              <span>Generate Full Concept Map &amp; 4-Act Prompt Overview</span>
+            </button>
+            <button
+              onclick="submitToClassCloud()"
+              class="px-4 py-2.5 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Submit Keywords to Class Word Cloud</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Export Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left Column: Concept Map (PNG Image) Actions -->
+          <div class="rounded-xl border border-[#D4C4AD] bg-[#FAF6EE] p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-[#2B2118] font-bold text-sm mb-1">
+                <i class="fa-regular fa-image text-[#8C6D46]"></i>
+                <span>Concept Map (PNG Image) Actions</span>
+              </div>
+              <p class="text-xs text-[#6E5744] mb-3.5">
+                Export your rendered 1440&times;920 four-act concept map as a crisp PNG illustration or push directly to GitHub Drive.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                onclick="downloadMindMapImage()"
+                class="py-2.5 px-3.5 rounded-xl bg-[#3E3228] hover:bg-[#2B2118] text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>1. Download PNG</span>
+              </button>
+              <button
+                onclick="uploadImageToGitHub()"
+                class="py-2.5 px-3.5 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-brands fa-github"></i>
+                <span>2. Send to GitHub Drive</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Concept Map Data (JSON) Actions -->
+          <div class="rounded-xl border border-[#D4C4AD] bg-[#FAF6EE] p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-[#2B2118] font-bold text-sm mb-1">
+                <i class="fa-solid fa-file-code text-[#9C6644]"></i>
+                <span>Concept Map Data (JSON) Actions</span>
+              </div>
+              <p class="text-xs text-[#6E5744] mb-3.5">
+                Save your structured reflections and confirmed prompts as JSON for class word cloud synthesis and research archiving.
+              </p>
+            </div>
+            <div class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  onclick="downloadStudentJSON()"
+                  class="py-2 px-3 rounded-xl bg-[#9C6644] hover:bg-[#7F4F24] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-solid fa-file-arrow-down"></i>
+                  <span>1. Download JSON</span>
+                </button>
+                <button
+                  onclick="uploadJSONToGitHub()"
+                  class="py-2 px-3 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-brands fa-github"></i>
+                  <span>2. Send to GitHub Drive</span>
+                </button>
+              </div>
+              <button
+                onclick="downloadAndUploadJSON()"
+                class="w-full py-2.5 px-3.5 rounded-xl bg-[#8C4A3C] hover:bg-[#7A3528] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>3. Download &amp; Send to GitHub</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Drive Connection Status Bar -->
+        <div class="rounded-xl bg-[#EFE6D8] border border-[#D4C4AD] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span id="gh-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0"></span>
+            <span id="gh-status-text" class="font-medium text-[#4A3B2D]">
+              GitHub Drive: Not configured (Click "Configure GitHub Drive" or open a teacher-shared link)
+            </span>
+          </div>
+          <button
+            onclick="toggleGitHubModal(true)"
+            class="px-3.5 py-1.5 rounded-lg bg-[#2B2118] hover:bg-[#3E3228] text-[#FFFDF9] text-xs font-semibold transition self-start sm:self-auto flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-gear"></i>
+            <span>Configure GitHub Drive</span>
+          </button>
+        </div>
+
+        <!-- High-Resolution HTML5 Canvas (1440x920) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-literary text-lg font-bold text-[#2B2118]">
+              High-Resolution Export Canvas (1440 &times; 920 px)
+            </h3>
+            <span class="text-xs text-[#6E5744]">Auto-rendered with word-level wrapping</span>
+          </div>
+          <div class="w-full overflow-x-auto rounded-xl border border-[#CBBBA4] bg-[#F7F2E9] p-2 shadow-inner">
+            <canvas id="mindmap-canvas" width="1440" height="920" class="w-full h-auto max-w-full rounded-lg block"></canvas>
+          </div>
+        </div>
+
+        <!-- 4-Act AI Art Prompts Overview -->
+        <div id="all-prompts-summary-wrapper" class="rounded-2xl border-2 border-[#8C6D46] bg-[#FAF6EE] p-5 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-[#DFD3C0] pb-3.5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8C4A3C]">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>AI Visual Synthesis</span>
+              </div>
+              <h3 class="font-serif-literary text-2xl font-bold text-[#2B2118]">
+                4-Act AI Art Prompts Overview
+              </h3>
+              <p class="text-xs text-[#5C4938] mt-0.5">
+                Copy any individual act prompt or the unified full-poem scroll prompt below and paste it into Gemini to generate your ink-wash artwork.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                onclick="copyAllFourPrompts()"
+                class="px-3.5 py-2 rounded-xl bg-[#8C6D46] hover:bg-[#735837] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy All Prompts</span>
+              </button>
+              <a
+                href="https://gemini.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Open Gemini Web</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2x2 Grid of Individual Act Prompts -->
+          <div id="four-prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Full-Poem Master Prompt -->
+          <div class="rounded-xl border border-[#CBBBA4] bg-white p-4 space-y-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h4 class="font-serif-literary text-lg font-bold text-[#2B2118]">
+                  Full-Poem Master Prompt (All 4 Acts Unified Scroll)
+                </h4>
+                <p class="text-xs text-[#6E5744]">
+                  Combines all four acts into a single panoramic traditional Chinese ink-wash scroll prompt.
+                </p>
+              </div>
+              <span id="master-prompt-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744] self-start sm:self-auto">
+                Draft / Unconfirmed
+              </span>
+            </div>
+
+            <textarea
+              id="full-poem-prompt-input"
+              rows="4"
+              oninput="handleMasterPromptEdit(this.value)"
+              placeholder="Click 'Rebuild from 4 Acts' or 'Generate Full Concept Map' to assemble the unified panoramic scroll prompt..."
+              class="w-full p-3 rounded-xl border border-[#CBBBA4] bg-[#FCF9F2] text-xs sm:text-sm text-[#2B2118] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button
+                onclick="rebuildMasterPrompt()"
+                class="px-3.5 py-2 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C1] text-[#3E3228] border border-[#CBBBA4] text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>Rebuild from 4 Acts</span>
+              </button>
+              <button
+                onclick="copyMasterPrompt()"
+                class="px-3.5 py-2 rounded-xl bg-[#9C6644] hover:bg-[#7F4F24] text-white text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy Master Prompt</span>
+              </button>
+              <button
+                onclick="confirmMasterPrompt()"
+                class="px-3.5 py-2 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-check"></i>
+                <span>Confirm Master Prompt</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: CLASS 4-ACT WORD CLOUD WALL                       -->
+    <!-- ========================================================= -->
+    <div id="view-teacher" class="hidden space-y-6">
+      <section class="parchment-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#E3D8C6] pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6EFEA] text-[#385347] text-xs font-semibold mb-1.5">
+              <i class="fa-solid fa-users-viewfinder"></i>
+              <span>Collective Literary Analysis</span>
+            </div>
+            <h2 class="font-serif-literary text-2xl sm:text-3xl font-bold text-[#2B2118]">
+              Class 4-Act Imagery &amp; Emotion Word Cloud Wall
+            </h2>
+            <p class="text-xs sm:text-sm text-[#6E5744] mt-0.5">
+              Aggregate student reflections across all four acts to visualize shared poetic imagery, emotional shifts, and thematic resonance.
+            </p>
+          </div>
+
+          <!-- Word Cloud Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              onclick="fetchAllJSONFromGitHub()"
+              class="px-3.5 py-2 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+            >
+              <i class="fa-brands fa-github"></i>
+              <span>Load All JSON from GitHub Drive</span>
+            </button>
+
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#3E3228] hover:bg-[#2B2118] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-folder-open"></i>
+              <span>Batch Upload Local JSON</span>
+              <input type="file" multiple accept=".json" onchange="handleBatchJSONUpload(event)" class="hidden" />
+            </label>
+
+            <button
+              onclick="loadSampleClassData()"
+              class="px-3.5 py-2 rounded-xl bg-[#8C6D46] hover:bg-[#735837] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+            >
+              <i class="fa-solid fa-sparkles"></i>
+              <span>Load Sample Class Data (15 Works)</span>
+            </button>
+
+            <button
+              onclick="exportMergedClassJSON()"
+              class="px-3.5 py-2 rounded-xl bg-[#9C6644] hover:bg-[#7F4F24] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+            >
+              <i class="fa-solid fa-file-export"></i>
+              <span>Export Merged Class JSON</span>
+            </button>
+
+            <button
+              onclick="resetClassCloudData()"
+              class="px-3.5 py-2 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C1] text-[#8C4A3C] border border-[#CBBBA4] text-xs font-semibold transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collected Student Chips List -->
+        <div class="rounded-xl bg-[#FAF6EE] border border-[#D9CEBC] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#5C4938]">
+              Collected Student Submissions (<span id="collected-total-count">0</span>)
+            </span>
+            <span class="text-xs text-[#735C49]">Click &times; on a chip to remove an entry</span>
+          </div>
+          <div id="student-chips-container" class="flex flex-wrap gap-2 min-h-[32px] items-center">
+            <span class="text-xs italic text-[#8C7A68]">
+              No submissions loaded yet. Submit from Student Studio, load from GitHub Drive, upload JSON files, or load the 15 sample works.
+            </span>
+          </div>
+        </div>
+
+        <!-- 2x2 Word Cloud Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Act I Cloud -->
+          <div class="rounded-2xl border border-[#8C6D46]/50 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#EFE6D8] pb-2 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#8C6D46]">Act I &middot; Desolate Woods</span>
+                <h3 class="font-serif-literary text-lg font-bold text-[#2B2118]">Withered Vines, Old Trees, Dusk Crows</h3>
+              </div>
+              <span id="wc-count-1" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F5EDE0] text-[#6B5035]">0 terms</span>
+            </div>
+            <div class="relative w-full bg-[#FCF9F2] rounded-xl border border-[#E5D8C5] overflow-hidden">
+              <canvas id="wc-canvas-1" width="560" height="300" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+
+          <!-- Act II Cloud -->
+          <div class="rounded-2xl border border-[#4A6B5D]/50 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#EFE6D8] pb-2 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Act II &middot; Warm Contrast</span>
+                <h3 class="font-serif-literary text-lg font-bold text-[#2B2118]">Small Bridge, Flowing Stream, Cottage</h3>
+              </div>
+              <span id="wc-count-2" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#E6EFEA] text-[#385347]">0 terms</span>
+            </div>
+            <div class="relative w-full bg-[#FCF9F2] rounded-xl border border-[#E5D8C5] overflow-hidden">
+              <canvas id="wc-canvas-2" width="560" height="300" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+
+          <!-- Act III Cloud -->
+          <div class="rounded-2xl border border-[#9C6644]/50 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#EFE6D8] pb-2 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#9C6644]">Act III &middot; Arduous Journey</span>
+                <h3 class="font-serif-literary text-lg font-bold text-[#2B2118]">Ancient Road, West Wind, Gaunt Horse</h3>
+              </div>
+              <span id="wc-count-3" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F3E6DC] text-[#7F4F24]">0 terms</span>
+            </div>
+            <div class="relative w-full bg-[#FCF9F2] rounded-xl border border-[#E5D8C5] overflow-hidden">
+              <canvas id="wc-canvas-3" width="560" height="300" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+
+          <!-- Act IV Cloud -->
+          <div class="rounded-2xl border border-[#8C4A3C]/50 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-[#EFE6D8] pb-2 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#8C4A3C]">Act IV &middot; Climax &amp; Pathos</span>
+                <h3 class="font-serif-literary text-lg font-bold text-[#2B2118]">Setting Sun, Heartbroken Traveler</h3>
+              </div>
+              <span id="wc-count-4" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F4E3DF] text-[#7A3528]">0 terms</span>
+            </div>
+            <div class="relative w-full bg-[#FCF9F2] rounded-xl border border-[#E5D8C5] overflow-hidden">
+              <canvas id="wc-canvas-4" width="560" height="300" class="w-full h-auto block"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 py-5 px-4 border-t border-[#D9CEBC] bg-[#EFE8DC]/70 text-center text-xs text-[#6E5744]">
+    "Autumn Thoughts" (Tian Jing Sha) Interactive Poetry Imagery &amp; Concept Map Studio &bull; Full English Edition
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- ZOOM MODAL FOR LIVE CONCEPT SVG                           -->
+  <!-- ========================================================= -->
+  <div id="zoomModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#FFFDF8] border-2 border-[#8C6D46] rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#2B2118] text-[#FFFDF9] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass-plus text-[#D4A373]"></i>
+          <h3 class="font-serif-literary text-lg sm:text-xl font-bold">Live Concept Map — Full-Screen Preview</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="downloadLiveSvgPNG()"
+            class="px-3.5 py-1.5 rounded-lg bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-download"></i>
+            <span>Download Live SVG as PNG</span>
+          </button>
+          <button
+            onclick="closeZoomModal()"
+            class="px-3.5 py-1.5 rounded-lg bg-[#8C4A3C] hover:bg-[#7A3528] text-white text-xs font-semibold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-xmark"></i>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div id="zoomModalBody" class="p-4 overflow-auto bg-[#F4EFE6] flex-1 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GITHUB DRIVE CONFIGURATION MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="github-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#FFFDF8] border-2 border-[#8C6D46] rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#E3D8C6] pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-brands fa-github text-xl text-[#2B2118]"></i>
+          <h3 class="font-serif-literary text-xl font-bold text-[#2B2118]">Configure GitHub Drive Connection</h3>
+        </div>
+        <button onclick="toggleGitHubModal(false)" class="text-[#6E5744] hover:text-[#2B2118]">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-[#5C4938] leading-relaxed">
+        Teachers can enter their repository details and Personal Access Token once, then copy the <strong>Zero-Setup Student Share Link</strong> so students can submit PNG maps and JSON records directly without entering credentials.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-[#3E3228] mb-1">GitHub Username / Owner</label>
+          <input type="text" id="gh-owner" placeholder="e.g., sophialee1202" class="w-full px-3.5 py-2 rounded-xl border border-[#CBBBA4] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#8C6D46]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#3E3228] mb-1">Repository Name</label>
+          <input type="text" id="gh-repo" placeholder="tianjingsha-poetry-en-full" class="w-full px-3.5 py-2 rounded-xl border border-[#CBBBA4] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#8C6D46]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#3E3228] mb-1">Branch</label>
+            <input type="text" id="gh-branch" value="main" placeholder="main" class="w-full px-3.5 py-2 rounded-xl border border-[#CBBBA4] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#8C6D46]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#3E3228] mb-1">Target Folder</label>
+            <input type="text" id="gh-folder" value="student_works" placeholder="student_works" class="w-full px-3.5 py-2 rounded-xl border border-[#CBBBA4] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#8C6D46]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#3E3228] mb-1">GitHub Personal Access Token (Contents: Read &amp; Write)</label>
+          <input type="password" id="gh-token" placeholder="github_pat_... or ghp_..." class="w-full px-3.5 py-2 rounded-xl border border-[#CBBBA4] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#8C6D46]" />
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[#E3D8C6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <button
+          onclick="copyMagicShareLink()"
+          class="px-3.5 py-2 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+        >
+          <i class="fa-solid fa-link"></i>
+          <span>Copy Zero-Setup Student Share Link</span>
+        </button>
+
+        <div class="flex items-center justify-end gap-2">
+          <button
+            onclick="toggleGitHubModal(false)"
+            class="px-3.5 py-2 rounded-xl bg-[#EFE6D8] hover:bg-[#E2D5C1] text-[#3E3228] text-xs font-semibold transition"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="saveGitHubConfig()"
+            class="px-4 py-2 rounded-xl bg-[#2B2118] hover:bg-[#3E3228] text-white text-xs font-semibold transition"
+          >
+            Save Connection
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-md px-4 py-3 rounded-xl bg-[#2B2118] text-[#FFFDF9] border border-[#8C6D46] shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-[#74C69D]"></i>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL & CONFIGURATION
+    // =========================================================================
+    const GH_STORAGE_KEY = 'tjs_gh_config_en_full';
+
+    const ACTS_CONFIG = [
+      {
+        id: 1,
+        index: 0,
+        badge: 'Act I · Desolate Woods',
+        verse: 'Withered Vines, Old Trees, Dusk Crows',
+        accent: '#8C6D46',
+        guide: 'Examine how these three stark autumn images set the opening tone of decay, stillness, and dusk solitude.',
+        items: [
+          {
+            key: 'kuten',
+            label: 'Withered Vines',
+            placeholder: 'e.g., Dry, lifeless vines coiled tightly around branches, evoking entanglement and loss of vitality...'
+          },
+          {
+            key: 'laoshu',
+            label: 'Old Trees',
+            placeholder: 'e.g., Gnarled, leafless ancient trees weathered by countless autumns, standing gaunt and silent...'
+          },
+          {
+            key: 'hunya',
+            label: 'Dusk Crows',
+            placeholder: 'e.g., Black crows circling and settling into nests at twilight, underscoring that every bird has a home except the traveler...'
+          }
+        ],
+        overallKey: 'scene1_overall',
+        overallLabel: 'Act I Mood & Meaning',
+        overallPlaceholder: 'Synthesize how Withered Vines, Old Trees, and Dusk Crows work together to create the opening atmosphere...',
+        artBase: 'Traditional Chinese ink-wash landscape painting on textured xuan paper, desolate autumn forest at twilight, dry tangled vines clinging to gnarled leafless ancient trees, dark crows perched and circling in a dim misty dusk sky, minimalist composition with poetic negative space, muted ink tones, no text or watermarks'
+      },
+      {
+        id: 2,
+        index: 1,
+        badge: 'Act II · Warm Contrast',
+        verse: 'Small Bridge, Flowing Stream, Cottage Homes',
+        accent: '#4A6B5D',
+        guide: 'Notice the sudden shift to serene domestic warmth. How does this peaceful village scene intensify the wanderer’s homesickness?',
+        items: [
+          {
+            key: 'xiaoqiao',
+            label: 'Small Bridge',
+            placeholder: 'e.g., A humble wooden or stone bridge linking village paths, symbolizing connection and quiet rural life...'
+          },
+          {
+            key: 'liushui',
+            label: 'Flowing Stream',
+            placeholder: 'e.g., Gentle, clear creek water gliding smoothly beneath the bridge, steady and unhurried...'
+          },
+          {
+            key: 'renjia',
+            label: 'Cottage Homes',
+            placeholder: 'e.g., Cozy riverside cottages with soft lantern light and evening cooking smoke, radiating family reunion and warmth...'
+          }
+        ],
+        overallKey: 'scene2_overall',
+        overallLabel: 'Act II Contrast & Meaning',
+        overallPlaceholder: 'Explain how this warm, idyllic village scene acts as a foil (joyful scenery heightening sorrow) for the lonely exile...',
+        artBase: 'Traditional Chinese ink-and-light-color painting on xuan paper, tranquil autumn riverside village at dusk, rustic stone arch bridge over a clear gently flowing stream, warm lantern glow and wisps of evening cooking smoke rising from cozy cottages, serene domestic warmth contrasting with crisp autumn air, delicate brushwork, no text or watermarks'
+      },
+      {
+        id: 3,
+        index: 2,
+        badge: 'Act III · Arduous Journey',
+        verse: 'Ancient Road, West Wind, Gaunt Horse',
+        accent: '#9C6644',
+        guide: 'The lens returns to the road. Analyze how landscape, weather, and companion mirror the traveler’s physical and emotional exhaustion.',
+        items: [
+          {
+            key: 'gudao',
+            label: 'Ancient Road',
+            placeholder: 'e.g., A worn, endless dirt road stretching across barren terrain, walked by countless lonely travelers over centuries...'
+          },
+          {
+            key: 'xifeng',
+            label: 'West Wind',
+            placeholder: 'e.g., Piercing autumn west wind whipping dry reeds and the traveler’s cloak, chilly and relentless...'
+          },
+          {
+            key: 'shouma',
+            label: 'Gaunt Horse',
+            placeholder: 'e.g., An emaciated, travel-worn horse plodding slowly with bowed head, sharing its master’s exhaustion...'
+          }
+        ],
+        overallKey: 'scene3_overall',
+        overallLabel: 'Act III Journey & Mood',
+        overallPlaceholder: 'Summarize the mood of endless wandering, chill wind, and weariness conveyed by these three images...',
+        artBase: 'Traditional Chinese ink-wash scroll painting on aged xuan paper, windswept desolate ancient dirt road stretching into vast autumn wilderness, biting west wind blowing dry grass, an emaciated weary horse walking slowly with bowed head, austere and solitary atmosphere, expressive dry-brush strokes, no text or watermarks'
+      },
+      {
+        id: 4,
+        index: 3,
+        badge: 'Act IV · Climax & Pathos',
+        verse: 'Setting Sun Sinks West, Heartbroken Traveler at World’s End',
+        accent: '#8C4A3C',
+        guide: 'All nine preceding images converge in this final couplet of fading time and boundless distance. Articulate the poem’s emotional climax.',
+        items: [
+          {
+            key: 'xiyang',
+            label: 'Setting Sun',
+            placeholder: 'e.g., The sun sinking below the western horizon, marking the close of another day with no destination in sight...'
+          },
+          {
+            key: 'duanchang',
+            label: 'Heartbroken Traveler',
+            placeholder: 'e.g., A devastated exile stranded at the far edge of the earth, overwhelmed by longing for a distant home...'
+          }
+        ],
+        overallKey: 'scene4_overall',
+        overallLabel: 'Core Theme & Emotion',
+        overallPlaceholder: 'State the central theme and emotional culmination of the entire poem "Autumn Thoughts"...',
+        artBase: 'Traditional Chinese ink-wash painting with warm ochre sunset wash on xuan paper, crimson-amber sun sinking low on a vast distant horizon, a lone heartbroken traveler standing beside a gaunt horse gazing far into the distance at world’s end, profound solitude and poignant homesickness, poetic negative space, no text or watermarks'
+      }
+    ];
+
+    const ALL_INPUT_KEYS = [
+      'kuten', 'laoshu', 'hunya', 'scene1_overall',
+      'xiaoqiao', 'liushui', 'renjia', 'scene2_overall',
+      'gudao', 'xifeng', 'shouma', 'scene3_overall',
+      'xiyang', 'duanchang', 'scene4_overall'
+    ];
+
+    // Application State
+    let currentActIndex = 0;
+    const formValues = {};
+    ALL_INPUT_KEYS.forEach(k => (formValues[k] = ''));
+
+    const promptState = {
+      1: { draft: '', confirmed: false },
+      2: { draft: '', confirmed: false },
+      3: { draft: '', confirmed: false },
+      4: { draft: '', confirmed: false }
+    };
+
+    const masterPromptState = {
+      text: '',
+      confirmed: false
+    };
+
+    let classSubmissions = [];
+
+    // =========================================================================
+    // 2. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderActPanels();
+      renderFourPromptsGrid();
+      initGitHubConfig();
+      updateLiveSvg();
+      generateMindMap(true);
+    });
+
+    // =========================================================================
+    // 3. UI RENDERING: ACT PANELS & PROMPT CARDS
+    // =========================================================================
+    function renderActPanels() {
+      const container = document.getElementById('act-panels-container');
+      container.innerHTML = ACTS_CONFIG.map((act, idx) => {
+        const itemsHtml = act.items.map(item => `
+          <div class="bg-[#FAF6EE] border border-[#DFD3C0] rounded-xl p-3.5">
+            <label for="input-${item.key}" class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: ${act.accent}">
+              Imagery Reflection: ${item.label}
+            </label>
+            <textarea
+              id="input-${item.key}"
+              rows="2"
+              oninput="handleFieldChange('${item.key}', this.value)"
+              placeholder="${item.placeholder}"
+              class="w-full p-2.5 rounded-lg border border-[#CBBBA4] bg-white text-sm text-[#2B2118] focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+            ></textarea>
+          </div>
+        `).join('');
+
+        const gridCols = act.items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
+
+        return `
+          <div id="act-panel-${idx}" class="${idx === 0 ? '' : 'hidden'} space-y-4">
+            <!-- Act Banner -->
+            <div class="rounded-xl p-4 bg-[#FAF6EE] border-l-4" style="border-color: ${act.accent}">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: ${act.accent}">${act.badge}</div>
+              <h3 class="font-serif-literary text-xl sm:text-2xl font-bold text-[#2B2118] mt-0.5">"${act.verse}"</h3>
+              <p class="text-xs sm:text-sm text-[#5C4938] mt-1">${act.guide}</p>
+            </div>
+
+            <!-- Individual Imagery Textareas -->
+            <div class="grid grid-cols-1 ${gridCols} gap-3.5">
+              ${itemsHtml}
+            </div>
+
+            <!-- Overall Act Synthesis Textarea -->
+            <div class="bg-[#F5EDE0] border border-[#D4C4AD] rounded-xl p-4">
+              <label for="input-${act.overallKey}" class="block text-xs font-bold uppercase tracking-wider text-[#2B2118] mb-1.5">
+                <i class="fa-solid fa-feather mr-1" style="color: ${act.accent}"></i>
+                ${act.overallLabel}
+              </label>
+              <textarea
+                id="input-${act.overallKey}"
+                rows="3"
+                oninput="handleFieldChange('${act.overallKey}', this.value)"
+                placeholder="${act.overallPlaceholder}"
+                class="w-full p-3 rounded-lg border border-[#CBBBA4] bg-white text-sm text-[#2B2118] focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+              ></textarea>
+            </div>
+
+            <!-- Act AI Art Prompt Panel -->
+            <div class="rounded-xl border border-[#CBBBA4] bg-white p-4 space-y-3 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg text-white text-xs font-bold flex items-center justify-center" style="background-color: ${act.accent}">
+                    ${act.id}
+                  </span>
+                  <span class="font-serif-literary text-lg font-bold text-[#2B2118]">
+                    Act ${act.id} AI Art Prompt Builder
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="prompt-badge-${act.id}" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]">
+                    Draft / Unconfirmed
+                  </span>
+                  <button
+                    onclick="generateScenePrompt(${act.id})"
+                    class="px-3.5 py-1.5 rounded-xl text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm hover:opacity-90"
+                    style="background-color: ${act.accent}"
+                  >
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Generate Prompt from Mood</span>
+                  </button>
+                </div>
+              </div>
+
+              <textarea
+                id="prompt-input-${act.id}"
+                rows="3"
+                oninput="handleScenePromptEdit(${act.id}, this.value)"
+                placeholder="Click 'Generate Prompt from Mood' to assemble an ink-wash illustration prompt from your reflections above, or write your own..."
+                class="w-full p-3 rounded-xl border border-[#CBBBA4] bg-[#FCF9F2] text-xs sm:text-sm text-[#2B2118] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#8C6D46]"
+              ></textarea>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[#735C49]">Edit freely to refine visual details, then confirm to lock into your overview.</span>
+                <button
+                  onclick="confirmScenePrompt(${act.id})"
+                  class="px-4 py-1.5 rounded-xl bg-[#4A6B5D] hover:bg-[#385347] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-solid fa-check"></i>
+                  <span>Confirm Prompt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFourPromptsGrid() {
+      const grid = document.getElementById('four-prompts-grid');
+      grid.innerHTML = ACTS_CONFIG.map(act => {
+        const st = promptState[act.id];
+        const text = st.draft || '(Not generated yet — click "Generate Prompt from Mood" in Act ' + act.id + ')';
+        const statusClass = st.confirmed
+          ? 'bg-[#E6EFEA] text-[#385347] border border-[#AFC4B9]'
+          : 'bg-[#EFE6D8] text-[#6E5744]';
+        const statusText = st.confirmed ? '✓ Confirmed' : 'Draft / Unconfirmed';
+
+        return `
+          <div class="rounded-xl border border-[#D4C4AD] bg-white p-4 flex flex-col justify-between space-y-2.5 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${act.accent}">
+                  Act ${act.id}: ${act.verse}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusClass}">
+                  ${statusText}
+                </span>
+              </div>
+              <p id="summary-prompt-text-${act.id}" class="text-xs text-[#3E3228] bg-[#FCF9F2] border border-[#E6DCCB] rounded-lg p-2.5 leading-relaxed min-h-[72px] whitespace-pre-wrap">${escapeHtml(text)}</p>
+            </div>
+            <div class="flex justify-end">
+              <button
+                onclick="copySingleActPrompt(${act.id})"
+                class="px-3 py-1.5 rounded-lg bg-[#3E3228] hover:bg-[#2B2118] text-white text-xs font-semibold transition flex items-center gap-1.5"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. TAB NAVIGATION & FORM STATE SYNC
+    // =========================================================================
+    function switchActTab(index) {
+      currentActIndex = index;
+      ACTS_CONFIG.forEach((act, idx) => {
+        const panel = document.getElementById(`act-panel-${idx}`);
+        const tab = document.getElementById(`act-tab-${idx}`);
+        const dot = document.getElementById(`step-dot-${idx}`);
+
+        if (idx === index) {
+          panel.classList.remove('hidden');
+          tab.className = 'text-left p-3.5 rounded-xl border transition-all bg-[#3E3228] text-[#FFFDF9] border-[#3E3228] shadow';
+          tab.querySelector('div:first-child').style.color = '#D4A373';
+          dot.className = 'w-3 h-3 rounded-full bg-[#3E3228] ring-4 ring-[#D9CBB6] transition-all';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'text-left p-3.5 rounded-xl border transition-all bg-[#F8F3EA] hover:bg-[#EFE6D8] text-[#2B2118] border-[#CBBBA4]';
+          tab.querySelector('div:first-child').style.color = act.accent;
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-[#CBBBA4] hover:bg-[#8C6D46] transition-all';
+        }
+      });
+
+      document.getElementById('btn-prev-act').disabled = index === 0;
+      document.getElementById('btn-next-act').disabled = index === ACTS_CONFIG.length - 1;
+    }
+
+    function navigateAct(delta) {
+      const next = currentActIndex + delta;
+      if (next >= 0 && next < ACTS_CONFIG.length) {
+        switchActTab(next);
+      }
+    }
+
+    function handleFieldChange(key, value) {
+      formValues[key] = value;
+      updateCompletionTracker();
+      updateLiveSvg();
+    }
+
+    function updateCompletionTracker() {
+      const filled = ALL_INPUT_KEYS.filter(k => formValues[k] && formValues[k].trim().length > 0).length;
+      document.getElementById('completion-tracker').textContent = `Completed: ${filled} / 15 fields`;
+    }
+
+    // Word-boundary-safe text splitter for SVG lines
+    function splitTextToLines(text, maxCharsFirstLine, maxCharsSecondLine, fallback = 'Awaiting reflection...') {
+      const clean = (text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [fallback, ''];
+
+      const words = clean.split(' ');
+      let line1 = '';
+      let idx = 0;
+
+      while (idx < words.length) {
+        const candidate = line1 ? line1 + ' ' + words[idx] : words[idx];
+        if (candidate.length <= maxCharsFirstLine) {
+          line1 = candidate;
+          idx++;
+        } else {
+          if (!line1) {
+            line1 = words[idx].slice(0, maxCharsFirstLine - 1) + '…';
+            idx++;
+          }
+          break;
+        }
+      }
+
+      let line2 = '';
+      while (idx < words.length) {
+        const candidate = line2 ? line2 + ' ' + words[idx] : words[idx];
+        if (candidate.length <= maxCharsSecondLine) {
+          line2 = candidate;
+          idx++;
+        } else {
+          if (idx < words.length) {
+            line2 = (line2 ? line2 + ' ' : '') + words[idx];
+            if (line2.length > maxCharsSecondLine) {
+              line2 = line2.slice(0, maxCharsSecondLine - 1).trimEnd() + '…';
+            }
+          }
+          break;
+        }
+      }
+
+      return [line1, line2];
+    }
+
+    function updateLiveSvg() {
+      const sid = document.getElementById('student-id').value.trim();
+      const sname = document.getElementById('student-name').value.trim();
+      const creatorStr = [sid, sname].filter(Boolean).join(' ');
+      document.getElementById('svg-creator-label').textContent = `Creator: ${creatorStr || '(Not entered)'}`;
+
+      // Act I items
+      setSvgTwoLines('svg-kuten', 'svg-kuten-2', formValues.kuten, 36, 48);
+      setSvgTwoLines('svg-laoshu', 'svg-laoshu-2', formValues.laoshu, 40, 48);
+      setSvgTwoLines('svg-hunya', 'svg-hunya-2', formValues.hunya, 38, 48);
+      setSvgTwoLines('svg-scene1-overall-1', 'svg-scene1-overall-2', formValues.scene1_overall, 48, 48, 'Describe the overarching atmosphere...');
+
+      // Act II items
+      setSvgTwoLines('svg-xiaoqiao', 'svg-xiaoqiao-2', formValues.xiaoqiao, 38, 48);
+      setSvgTwoLines('svg-liushui', 'svg-liushui-2', formValues.liushui, 36, 48);
+      setSvgTwoLines('svg-renjia', 'svg-renjia-2', formValues.renjia, 36, 48);
+      setSvgTwoLines('svg-scene2-overall-1', 'svg-scene2-overall-2', formValues.scene2_overall, 48, 48, 'Describe the warm contrast...');
+
+      // Act III items
+      setSvgTwoLines('svg-gudao', 'svg-gudao-2', formValues.gudao, 37, 48);
+      setSvgTwoLines('svg-xifeng', 'svg-xifeng-2', formValues.xifeng, 39, 48);
+      setSvgTwoLines('svg-shouma', 'svg-shouma-2', formValues.shouma, 38, 48);
+      setSvgTwoLines('svg-scene3-overall-1', 'svg-scene3-overall-2', formValues.scene3_overall, 48, 48, "Describe the traveler's hardship...");
+
+      // Act IV items
+      setSvgTwoLines('svg-xiyang', 'svg-xiyang-2', formValues.xiyang, 28, 48);
+      setSvgTwoLines('svg-duanchang', 'svg-duanchang-2', formValues.duanchang, 31, 48);
+      setSvgTwoLines('svg-scene4-overall-1', 'svg-scene4-overall-2', formValues.scene4_overall, 48, 48, "Synthesize the poem's central grief...");
+    }
+
+    function setSvgTwoLines(id1, id2, value, max1, max2, fallback = 'Awaiting reflection...') {
+      const [l1, l2] = splitTextToLines(value, max1, max2, fallback);
+      const el1 = document.getElementById(id1);
+      const el2 = document.getElementById(id2);
+      if (el1) el1.textContent = l1;
+      if (el2) el2.textContent = l2;
+    }
+
+    // =========================================================================
+    // 5. AI ART PROMPT GENERATION & CONFIRMATION
+    // =========================================================================
+    function generateScenePrompt(sceneId) {
+      const act = ACTS_CONFIG.find(a => a.id === sceneId);
+      if (!act) return;
+
+      const imageryDetails = act.items
+        .map(it => {
+          const val = (formValues[it.key] || '').trim();
+          return val ? `${it.label} (${val})` : it.label;
+        })
+        .join(', ');
+
+      const moodVal = (formValues[act.overallKey] || '').trim();
+      const moodClause = moodVal
+        ? `conveying an overarching mood and meaning of "${moodVal}"`
+        : `evoking classical Yuan-dynasty autumn melancholy`;
+
+      const generated = `${act.artBase}. Key visual motifs: ${imageryDetails}, ${moodClause}.`;
+
+      promptState[sceneId].draft = generated;
+      promptState[sceneId].confirmed = false;
+
+      const textarea = document.getElementById(`prompt-input-${sceneId}`);
+      if (textarea) textarea.value = generated;
+
+      const badge = document.getElementById(`prompt-badge-${sceneId}`);
+      if (badge) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+        badge.textContent = 'Draft / Unconfirmed';
+      }
+
+      renderFourPromptsGrid();
+      rebuildMasterPrompt(true);
+      showToast(`Generated Act ${sceneId} prompt from your reflections.`);
+    }
+
+    function handleScenePromptEdit(sceneId, value) {
+      promptState[sceneId].draft = value;
+      promptState[sceneId].confirmed = false;
+      const badge = document.getElementById(`prompt-badge-${sceneId}`);
+      if (badge) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+        badge.textContent = 'Draft / Unconfirmed';
+      }
+      renderFourPromptsGrid();
+    }
+
+    function confirmScenePrompt(sceneId) {
+      const textarea = document.getElementById(`prompt-input-${sceneId}`);
+      const val = (textarea ? textarea.value : promptState[sceneId].draft).trim();
+      if (!val) {
+        showToast(`Please generate or enter a prompt for Act ${sceneId} first.`, true);
+        return;
+      }
+
+      promptState[sceneId].draft = val;
+      promptState[sceneId].confirmed = true;
+
+      const badge = document.getElementById(`prompt-badge-${sceneId}`);
+      if (badge) {
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E6EFEA] text-[#385347] border border-[#AFC4B9]';
+        badge.textContent = '✓ Confirmed';
+      }
+
+      renderFourPromptsGrid();
+      rebuildMasterPrompt(true);
+      showToast(`Act ${sceneId} prompt confirmed and locked.`);
+    }
+
+    function rebuildMasterPrompt(silent = false) {
+      const actBlocks = ACTS_CONFIG.map(act => {
+        if (!promptState[act.id].draft) {
+          const imageryDetails = act.items
+            .map(it => {
+              const val = (formValues[it.key] || '').trim();
+              return val ? `${it.label} (${val})` : it.label;
+            })
+            .join(', ');
+          const moodVal = (formValues[act.overallKey] || '').trim();
+          const moodClause = moodVal ? `conveying "${moodVal}"` : 'evoking autumn solitude';
+          promptState[act.id].draft = `${act.artBase}. Key visual motifs: ${imageryDetails}, ${moodClause}.`;
+          const ta = document.getElementById(`prompt-input-${act.id}`);
+          if (ta && !ta.value.trim()) ta.value = promptState[act.id].draft;
+        }
+        return `[Act ${act.id} — ${act.verse}]: ${promptState[act.id].draft}`;
+      });
+
+      const master =
+        `Panoramic traditional Chinese ink-wash horizontal scroll painting unifying all four acts of Ma Zhiyuan's Yuan sanqu "Autumn Thoughts" (Tian Jing Sha) into a seamless twilight landscape from foreground to distant horizon, textured xuan paper, poetic negative space, no text or watermarks:\n\n` +
+        actBlocks.join('\n\n');
+
+      masterPromptState.text = master;
+      masterPromptState.confirmed = false;
+      document.getElementById('full-poem-prompt-input').value = master;
+
+      const badge = document.getElementById('master-prompt-badge');
+      badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+      badge.textContent = 'Draft / Unconfirmed';
+
+      renderFourPromptsGrid();
+      if (!silent) showToast('Master prompt rebuilt from all four acts.');
+    }
+
+    function handleMasterPromptEdit(val) {
+      masterPromptState.text = val;
+      masterPromptState.confirmed = false;
+      const badge = document.getElementById('master-prompt-badge');
+      badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+      badge.textContent = 'Draft / Unconfirmed';
+    }
+
+    function confirmMasterPrompt() {
+      const val = document.getElementById('full-poem-prompt-input').value.trim();
+      if (!val) {
+        showToast('Please generate or enter the master prompt first.', true);
+        return;
+      }
+      masterPromptState.text = val;
+      masterPromptState.confirmed = true;
+      const badge = document.getElementById('master-prompt-badge');
+      badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E6EFEA] text-[#385347] border border-[#AFC4B9]';
+      badge.textContent = '✓ Confirmed';
+      showToast('Full-poem master prompt confirmed!');
+    }
+
+    function copySingleActPrompt(sceneId) {
+      const text = promptState[sceneId].draft.trim();
+      if (!text) {
+        showToast(`Act ${sceneId} prompt is empty. Generate it first.`, true);
+        return;
+      }
+      copyTextSafe(text, `Copied Act ${sceneId} prompt to clipboard!`);
+    }
+
+    function copyAllFourPrompts() {
+      const lines = ACTS_CONFIG.map(act => {
+        const p = promptState[act.id].draft.trim() || '(Not generated yet)';
+        return `=== Act ${act.id}: ${act.verse} ===\n${p}`;
+      });
+      copyTextSafe(lines.join('\n\n'), 'Copied all 4 act prompts to clipboard!');
+    }
+
+    function copyMasterPrompt() {
+      const val = document.getElementById('full-poem-prompt-input').value.trim();
+      if (!val) {
+        showToast('Master prompt is empty. Click "Rebuild from 4 Acts" first.', true);
+        return;
+      }
+      copyTextSafe(val, 'Copied Full-Poem Master Prompt to clipboard!');
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    // =========================================================================
+    // 6. HIGH-RES HTML5 CANVAS RENDERING (1440 x 920)
+    // =========================================================================
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      const clean = (text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return y;
+      const words = clean.split(' ');
+      let line = '';
+      let linesDrawn = 0;
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? line + ' ' + words[i] : words[i];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && line) {
+          linesDrawn++;
+          if (linesDrawn >= maxLines) {
+            let truncated = line;
+            while (ctx.measureText(truncated + '…').width > maxWidth && truncated.length > 0) {
+              truncated = truncated.slice(0, -1).trimEnd();
+            }
+            ctx.fillText(truncated + '…', x, y);
+            return y + lineHeight;
+          }
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+          line = words[i];
+        } else {
+          line = testLine;
+        }
+      }
+
+      if (line) {
+        if (ctx.measureText(line).width > maxWidth) {
+          let truncated = line;
+          while (ctx.measureText(truncated + '…').width > maxWidth && truncated.length > 0) {
+            truncated = truncated.slice(0, -1).trimEnd();
+          }
+          ctx.fillText(truncated + '…', x, y);
+        } else {
+          ctx.fillText(line, x, y);
+        }
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function generateMindMap(silent = false) {
+      const canvas = document.getElementById('mindmap-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;   // 1440
+      const H = canvas.height;  // 920
+
+      // 1. Parchment Background & Ink Frame
+      ctx.fillStyle = '#F7F2E9';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle paper grain dots
+      ctx.fillStyle = 'rgba(184, 159, 130, 0.22)';
+      for (let gx = 24; gx < W; gx += 32) {
+        for (let gy = 24; gy < H; gy += 32) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Outer & inner decorative borders
+      ctx.strokeStyle = '#8C6D46';
+      ctx.lineWidth = 4;
+      drawRoundedRect(ctx, 18, 18, W - 36, H - 36, 18);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#CBBBA4';
+      ctx.lineWidth = 1.5;
+      drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 14);
+      ctx.stroke();
+
+      // Header Banner on Canvas
+      ctx.fillStyle = '#2B2118';
+      ctx.font = 'bold 34px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('"Autumn Thoughts" (Tian Jing Sha) — Four-Act Poetic Concept Map', 48, 72);
+
+      ctx.fillStyle = '#6E5744';
+      ctx.font = 'italic 18px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Ma Zhiyuan (Yuan Dynasty)  |  Imagery Analysis & Atmospheric Synthesis', 48, 98);
+
+      // Creator Metadata Top-Right
+      const sid = document.getElementById('student-id').value.trim();
+      const sname = document.getElementById('student-name').value.trim();
+      const creatorLabel = [sid, sname].filter(Boolean).join('  ') || 'Anonymous Scholar';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#4A3B2D';
+      ctx.font = '600 17px "Inter", sans-serif';
+      ctx.fillText(`Creator: ${creatorLabel}`, W - 48, 72);
+
+      ctx.fillStyle = '#8C6D46';
+      ctx.font = '14px "Inter", sans-serif';
+      ctx.fillText(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }), W - 48, 96);
+
+      // Center Coordinates
+      const cx = W / 2;
+      const cy = H / 2 + 25;
+
+      // Radiating Ink Branches
+      const branches = [
+        { tx: 460, ty: 295, color: '#8C6D46' },
+        { tx: 980, ty: 295, color: '#4A6B5D' },
+        { tx: 460, ty: 675, color: '#9C6644' },
+        { tx: 980, ty: 675, color: '#8C4A3C' }
+      ];
+      branches.forEach(b => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.quadraticCurveTo((cx + b.tx) / 2, cy, b.tx, b.ty);
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      });
+
+      // 4 Quadrant Cards
+      const cardPositions = [
+        { act: ACTS_CONFIG[0], x: 46,  y: 122, w: 530, h: 365 },
+        { act: ACTS_CONFIG[1], x: 864, y: 122, w: 530, h: 365 },
+        { act: ACTS_CONFIG[2], x: 46,  y: 512, w: 530, h: 365 },
+        { act: ACTS_CONFIG[3], x: 864, y: 512, w: 530, h: 365 }
+      ];
+
+      cardPositions.forEach(({ act, x, y, w, h }) => {
+        // Card Background
+        ctx.fillStyle = '#FFFDF9';
+        drawRoundedRect(ctx, x, y, w, h, 14);
+        ctx.fill();
+
+        ctx.strokeStyle = act.accent;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Card Header Bar
+        ctx.fillStyle = act.accent;
+        drawRoundedRect(ctx, x, y, w, 44, 14);
+        ctx.fill();
+        ctx.fillRect(x, y + 24, w, 20);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = 'bold 17px "Inter", sans-serif';
+        ctx.fillText(`Act ${act.id}: ${act.verse}`, x + 16, y + 28);
+
+        // Individual Imagery Rows
+        let curY = y + 60;
+        const itemBoxHeight = act.items.length === 3 ? 62 : 95;
+        const maxLinesPerItem = act.items.length === 3 ? 2 : 3;
+
+        act.items.forEach(item => {
+          ctx.fillStyle = '#F7F2E9';
+          drawRoundedRect(ctx, x + 14, curY, w - 28, itemBoxHeight, 8);
+          ctx.fill();
+
+          ctx.strokeStyle = '#DFD3C0';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = act.accent;
+          ctx.font = 'bold 14px "Inter", sans-serif';
+          ctx.fillText(`${item.label}:`, x + 24, curY + 21);
+
+          const labelWidth = ctx.measureText(`${item.label}: `).width;
+          const valText = (formValues[item.key] || '').trim() || '(No reflection entered)';
+          ctx.fillStyle = '#2B2118';
+          ctx.font = '14px "Inter", sans-serif';
+          wrapCanvasText(ctx, valText, x + 24 + labelWidth, curY + 21, w - 54 - labelWidth, 19, maxLinesPerItem);
+
+          curY += itemBoxHeight + 8;
+        });
+
+        // Overall Act Synthesis Box
+        const remHeight = y + h - curY - 12;
+        ctx.fillStyle = '#EFE6D8';
+        drawRoundedRect(ctx, x + 14, curY, w - 28, remHeight, 10);
+        ctx.fill();
+
+        ctx.strokeStyle = '#CBB697';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#2B2118';
+        ctx.font = 'bold 14px "Inter", sans-serif';
+        ctx.fillText(`${act.overallLabel}:`, x + 24, curY + 21);
+
+        const overallText = (formValues[act.overallKey] || '').trim() || '(Awaiting synthesis)';
+        ctx.fillStyle = '#3E3228';
+        ctx.font = '14px "Inter", sans-serif';
+        wrapCanvasText(ctx, overallText, x + 24, curY + 42, w - 48, 19, 3);
+      });
+
+      // Center Medallion (drawn over branch endpoints)
+      ctx.beginPath();
+      ctx.arc(cx, cy, 118, 0, Math.PI * 2);
+      ctx.fillStyle = '#2B2118';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#8C6D46';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 106, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#D4A373';
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFDF9';
+      ctx.font = 'bold 28px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('Autumn Thoughts', cx, cy - 10);
+
+      ctx.fillStyle = '#D9C5AD';
+      ctx.font = 'italic 20px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('(Tian Jing Sha)', cx, cy + 18);
+
+      ctx.fillStyle = '#D4A373';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('Ma Zhiyuan · Yuan Dynasty', cx, cy + 44);
+
+      // Update Prompt Overview & Master Prompt
+      rebuildMasterPrompt(true);
+
+      if (!silent) {
+        showToast('Concept map rendered & 4-Act prompt overview updated!');
+      }
+    }
+
+    // =========================================================================
+    // 7. DEMO DATA & RESET
+    // =========================================================================
+    function fillDemoData() {
+      document.getElementById('student-id').value = '801-08';
+      document.getElementById('student-name').value = 'Sophia Lee';
+
+      const sample = {
+        kuten: 'Dry, leafless vines coiled tightly around branches, suggesting life drained away and a sense of lingering entanglement.',
+        laoshu: 'Gnarled, weather-beaten ancient trees standing silent at dusk, symbolizing age, endurance, and bleak solitude.',
+        hunya: 'Black crows circling and returning to their nests at twilight, reminding the traveler that even birds have a home to return to.',
+        scene1_overall: 'Nine stark nouns without a single verb freeze the opening scene into a desolate, silent autumn tableau of loneliness and decay.',
+        xiaoqiao: 'A humble rustic bridge spanning a quiet village creek, linking neighbors and everyday domestic peace.',
+        liushui: 'Clear, unhurried water flowing gently beneath the bridge, steady and serene in contrast to the wanderer’s restless heart.',
+        renjia: 'Warm village cottages with soft lantern glow and curling evening cooking smoke, radiating family warmth and belonging.',
+        scene2_overall: 'A classic "joyful scenery heightening sorrow" contrast: witnessing others’ cozy domestic happiness deepens the exile’s homesickness.',
+        gudao: 'A worn, endless dirt road stretching across barren autumn plains, trodden by countless lonely travelers over the centuries.',
+        xifeng: 'Piercing autumn west wind whipping dry reeds and the traveler’s thin cloak, cold and relentless.',
+        shouma: 'An emaciated, exhausted horse plodding forward with bowed head, mirroring its master’s weariness after miles of travel.',
+        scene3_overall: 'Landscape, biting wind, and gaunt companion converge to portray a grueling, endless journey with no shelter in sight.',
+        xiyang: 'The crimson sun sinking below the western horizon, signaling the close of another day far from home.',
+        duanchang: 'A heartbroken wanderer stranded at the far edge of the earth, overwhelmed by grief and longing for home.',
+        scene4_overall: 'All nine preceding images culminate in this final couplet: fading daylight and boundless distance crystallize into pure, poignant homesickness.'
+      };
+
+      ALL_INPUT_KEYS.forEach(k => {
+        formValues[k] = sample[k] || '';
+        const el = document.getElementById(`input-${k}`);
+        if (el) el.value = formValues[k];
+      });
+
+      updateCompletionTracker();
+      updateLiveSvg();
+      ACTS_CONFIG.forEach(a => generateScenePrompt(a.id));
+      generateMindMap(true);
+      showToast('Sample work filled across all 4 acts and concept map!');
+    }
+
+    function clearAllInputs() {
+      document.getElementById('student-id').value = '';
+      document.getElementById('student-name').value = '';
+
+      ALL_INPUT_KEYS.forEach(k => {
+        formValues[k] = '';
+        const el = document.getElementById(`input-${k}`);
+        if (el) el.value = '';
+      });
+
+      ACTS_CONFIG.forEach(act => {
+        promptState[act.id] = { draft: '', confirmed: false };
+        const ta = document.getElementById(`prompt-input-${act.id}`);
+        if (ta) ta.value = '';
+        const badge = document.getElementById(`prompt-badge-${act.id}`);
+        if (badge) {
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+          badge.textContent = 'Draft / Unconfirmed';
+        }
+      });
+
+      masterPromptState.text = '';
+      masterPromptState.confirmed = false;
+      document.getElementById('full-poem-prompt-input').value = '';
+      const mBadge = document.getElementById('master-prompt-badge');
+      mBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D8] text-[#6E5744]';
+      mBadge.textContent = 'Draft / Unconfirmed';
+
+      updateCompletionTracker();
+      updateLiveSvg();
+      renderFourPromptsGrid();
+      generateMindMap(true);
+      showToast('All fields cleared.');
+    }
+
+    // =========================================================================
+    // 8. EXPORT PNG & JSON + GITHUB DRIVE INTEGRATION
+    // =========================================================================
+    function buildSubmissionRecord() {
+      const sid = document.getElementById('student-id').value.trim();
+      const sname = document.getElementById('student-name').value.trim();
+
+      return {
+        edition: 'Full_English_Edition',
+        poem: 'Autumn Thoughts (Tian Jing Sha) - Ma Zhiyuan',
+        submittedAt: new Date().toISOString(),
+        student: {
+          id: sid || 'Unassigned',
+          name: sname || 'Anonymous'
+        },
+        answers: { ...formValues },
+        prompts: {
+          act1: { ...promptState[1] },
+          act2: { ...promptState[2] },
+          act3: { ...promptState[3] },
+          act4: { ...promptState[4] },
+          master: { ...masterPromptState }
+        }
+      };
+    }
+
+    function getSafeFilePrefix() {
+      const sid = (document.getElementById('student-id').value.trim() || 'ID').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const sname = (document.getElementById('student-name').value.trim() || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_');
+      return `AutumnThoughts_${sid}_${sname}`;
+    }
+
+    function downloadMindMapImage() {
+      generateMindMap(true);
+      const canvas = document.getElementById('mindmap-canvas');
+      const link = document.createElement('a');
+      link.download = `${getSafeFilePrefix()}_ConceptMap.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Concept map PNG downloaded!');
+    }
+
+    function downloadStudentJSON() {
+      const record = buildSubmissionRecord();
+      const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.download = `${getSafeFilePrefix()}_Record.json`;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      showToast('Student JSON data downloaded!');
+    }
+
+    // GitHub Config Management
+    function getGitHubConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(GH_STORAGE_KEY)) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function initGitHubConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const ghParam = params.get('gh');
+      if (ghParam) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(ghParam))));
+          if (decoded && decoded.owner && decoded.repo && decoded.token) {
+            localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(decoded));
+          }
+        } catch (e) {
+          console.warn('Invalid share parameter');
+        }
+      }
+
+      const cfg = getGitHubConfig();
+      if (cfg) {
+        document.getElementById('gh-owner').value = cfg.owner || '';
+        document.getElementById('gh-repo').value = cfg.repo || 'tianjingsha-poetry-en-full';
+        document.getElementById('gh-branch').value = cfg.branch || 'main';
+        document.getElementById('gh-folder').value = cfg.folder || 'student_works';
+        document.getElementById('gh-token').value = cfg.token || '';
+      }
+      updateGitHubStatusBar();
+    }
+
+    function updateGitHubStatusBar() {
+      const cfg = getGitHubConfig();
+      const dot = document.getElementById('gh-status-dot');
+      const text = document.getElementById('gh-status-text');
+      if (cfg && cfg.owner && cfg.repo && cfg.token) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+        text.textContent = `GitHub Drive Connected: ${cfg.owner}/${cfg.repo} (${cfg.branch || 'main'} / ${cfg.folder || 'student_works'})`;
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0';
+        text.textContent = 'GitHub Drive: Not configured (Click "Configure GitHub Drive" or open a teacher-shared link)';
+      }
+    }
+
+    function toggleGitHubModal(show) {
+      const modal = document.getElementById('github-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveGitHubConfig() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim() || 'tianjingsha-poetry-en-full',
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        folder: document.getElementById('gh-folder').value.trim() || 'student_works',
+        token: document.getElementById('gh-token').value.trim()
+      };
+
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showToast('Please enter GitHub Owner, Repository Name, and Token.', true);
+        return;
+      }
+
+      localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
+      updateGitHubStatusBar();
+      toggleGitHubModal(false);
+      showToast('GitHub Drive connection saved!');
+    }
+
+    function copyMagicShareLink() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim() || 'tianjingsha-poetry-en-full',
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        folder: document.getElementById('gh-folder').value.trim() || 'student_works',
+        token: document.getElementById('gh-token').value.trim()
+      };
+
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showToast('Please fill in Owner, Repository Name, and Token before copying the share link.', true);
+        return;
+      }
+
+      localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
+      updateGitHubStatusBar();
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?gh=${encodeURIComponent(encoded)}`;
+      copyTextSafe(shareUrl, 'Zero-Setup Student Share Link copied! Share it with your class.');
+    }
+
+    async function pushToGitHubRepo(relativePath, base64Content, commitMsg) {
+      const cfg = getGitHubConfig();
+      if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) {
+        toggleGitHubModal(true);
+        throw new Error('Please configure GitHub Drive connection first.');
+      }
+
+      const branch = cfg.branch || 'main';
+      const cleanPath = relativePath.replace(/^\/+/, '');
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cleanPath}`;
+
+      let sha = undefined;
+      try {
+        const checkResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+        if (checkResp.ok) {
+          const existing = await checkResp.json();
+          sha = existing.sha;
+        }
+      } catch (e) {
+        // Proceed without sha for new file
+      }
+
+      const putResp = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: base64Content,
+          branch: branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putResp.ok) {
+        const errData = await putResp.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub API error (${putResp.status})`);
+      }
+      return await putResp.json();
+    }
+
+    async function uploadImageToGitHub() {
+      try {
+        generateMindMap(true);
+        const cfg = getGitHubConfig();
+        if (!cfg || !cfg.token) {
+          toggleGitHubModal(true);
+          return;
+        }
+        showToast('Uploading PNG concept map to GitHub Drive...');
+        const canvas = document.getElementById('mindmap-canvas');
+        const base64 = canvas.toDataURL('image/png').split(',')[1];
+        const folder = (cfg.folder || 'student_works').replace(/\/+$/, '');
+        const fileName = `${getSafeFilePrefix()}_${Date.now()}.png`;
+        await pushToGitHubRepo(`${folder}/images/${fileName}`, base64, `Upload concept map PNG: ${fileName}`);
+        showToast('Concept map PNG uploaded to GitHub Drive!');
+      } catch (err) {
+        showToast(`Upload failed: ${err.message}`, true);
+      }
+    }
+
+    async function uploadJSONToGitHub() {
+      try {
+        const cfg = getGitHubConfig();
+        if (!cfg || !cfg.token) {
+          toggleGitHubModal(true);
+          return;
+        }
+        showToast('Uploading JSON record to GitHub Drive...');
+        const record = buildSubmissionRecord();
+        const jsonStr = JSON.stringify(record, null, 2);
+        const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const folder = (cfg.folder || 'student_works').replace(/\/+$/, '');
+        const fileName = `${getSafeFilePrefix()}_${Date.now()}.json`;
+        await pushToGitHubRepo(`${folder}/json/${fileName}`, base64, `Upload student JSON: ${fileName}`);
+        showToast('JSON data uploaded to GitHub Drive!');
+      } catch (err) {
+        showToast(`Upload failed: ${err.message}`, true);
+      }
+    }
+
+    async function downloadAndUploadJSON() {
+      downloadStudentJSON();
+      await uploadJSONToGitHub();
+    }
+
+    // =========================================================================
+    // 9. ZOOM MODAL & LIVE SVG PNG DOWNLOAD
+    // =========================================================================
+    function openZoomModal() {
+      const modal = document.getElementById('zoomModal');
+      const body = document.getElementById('zoomModalBody');
+      const liveSvg = document.getElementById('liveConceptSvg');
+      const cloned = liveSvg.cloneNode(true);
+      cloned.removeAttribute('id');
+      cloned.classList.remove('min-w-[760px]');
+      cloned.style.width = '100%';
+      cloned.style.maxWidth = '1120px';
+      cloned.style.height = 'auto';
+
+      body.innerHTML = '';
+      body.appendChild(cloned);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoomModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadLiveSvgPNG() {
+      const svgEl = document.getElementById('liveConceptSvg');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svgEl);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 1840;
+        c.height = 1040;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F5EDE0';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+
+        const a = document.createElement('a');
+        a.download = `${getSafeFilePrefix()}_LiveConceptMap.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Live concept map exported as PNG!');
+      };
+      img.src = url;
+    }
+
+    // =========================================================================
+    // 10. MODE SWITCHER & CLASS 4-ACT WORD CLOUD WALL
+    // =========================================================================
+    function switchMode(mode) {
+      const studentView = document.getElementById('view-student');
+      const teacherView = document.getElementById('view-teacher');
+      const btnStudent = document.getElementById('btn-mode-student');
+      const btnTeacher = document.getElementById('btn-mode-teacher');
+
+      if (mode === 'student') {
+        studentView.classList.remove('hidden');
+        teacherView.classList.add('hidden');
+        btnStudent.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-[#8C6D46] text-white shadow';
+        btnTeacher.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-[#D7C9B8] hover:text-white';
+      } else {
+        studentView.classList.add('hidden');
+        teacherView.classList.remove('hidden');
+        btnTeacher.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-[#8C6D46] text-white shadow';
+        btnStudent.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-[#D7C9B8] hover:text-white';
+        setTimeout(() => renderAllFourWordClouds(), 60);
+      }
+    }
+
+    function submitToClassCloud() {
+      const hasAnyContent = ALL_INPUT_KEYS.some(k => formValues[k] && formValues[k].trim().length > 0);
+      if (!hasAnyContent) {
+        showToast('Please enter reflections in at least one act before submitting.', true);
+        return;
+      }
+
+      const rec = buildSubmissionRecord();
+      // Replace existing submission with same ID + Name if present
+      const existingIdx = classSubmissions.findIndex(
+        item => item.student.id === rec.student.id && item.student.name === rec.student.name
+      );
+      if (existingIdx >= 0) {
+        classSubmissions[existingIdx] = rec;
+      } else {
+        classSubmissions.push(rec);
+      }
+
+      updateClassBadgeAndChips();
+      switchMode('teacher');
+      showToast(`Submitted "${rec.student.id} ${rec.student.name}" to the Class Word Cloud!`);
+    }
+
+    function updateClassBadgeAndChips() {
+      const badge = document.getElementById('class-count-badge');
+      const totalEl = document.getElementById('collected-total-count');
+      const container = document.getElementById('student-chips-container');
+
+      badge.textContent = classSubmissions.length;
+      totalEl.textContent = classSubmissions.length;
+
+      if (classSubmissions.length === 0) {
+        container.innerHTML = `<span class="text-xs italic text-[#8C7A68]">No submissions loaded yet. Submit from Student Studio, load from GitHub Drive, upload JSON files, or load the 15 sample works.</span>`;
+        return;
+      }
+
+      container.innerHTML = classSubmissions.map((sub, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#CBBBA4] text-xs font-medium text-[#2B2118] shadow-xs">
+          <i class="fa-solid fa-user-pen text-[#8C6D46]"></i>
+          <span>${escapeHtml(sub.student.id)} ${escapeHtml(sub.student.name)}</span>
+          <button onclick="removeClassSubmission(${idx})" class="ml-1 text-[#8C4A3C] hover:text-[#7A3528] font-bold" title="Remove">
+            &times;
+          </button>
+        </span>
+      `).join('');
+    }
+
+    function removeClassSubmission(index) {
+      classSubmissions.splice(index, 1);
+      updateClassBadgeAndChips();
+      renderAllFourWordClouds();
+    }
+
+    function resetClassCloudData() {
+      classSubmissions = [];
+      updateClassBadgeAndChips();
+      renderAllFourWordClouds();
+      showToast('Class word cloud data cleared.');
+    }
+
+    function handleBatchJSONUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      Promise.all(
+        files.map(file =>
+          file.text().then(txt => {
+            try {
+              const parsed = JSON.parse(txt);
+              return Array.isArray(parsed) ? parsed : [parsed];
+            } catch (e) {
+              return [];
+            }
+          })
+        )
+      ).then(results => {
+        let added = 0;
+        results.flat().forEach(item => {
+          if (item && item.answers) {
+            classSubmissions.push({
+              edition: item.edition || 'Imported',
+              poem: item.poem || 'Autumn Thoughts',
+              submittedAt: item.submittedAt || new Date().toISOString(),
+              student: item.student || { id: 'Imported', name: 'Scholar' },
+              answers: item.answers
+            });
+            added++;
+          }
+        });
+        updateClassBadgeAndChips();
+        renderAllFourWordClouds();
+        showToast(`Loaded ${added} student submission(s) from local JSON!`);
+        event.target.value = '';
+      });
+    }
+
+    async function fetchAllJSONFromGitHub() {
+      const cfg = getGitHubConfig();
+      if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) {
+        toggleGitHubModal(true);
+        showToast('Please configure GitHub Drive first.', true);
+        return;
+      }
+
+      try {
+        showToast('Fetching all student JSON files from GitHub Drive...');
+        const folder = (cfg.folder || 'student_works').replace(/\/+$/, '');
+        const branch = cfg.branch || 'main';
+        const listUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${folder}/json?ref=${encodeURIComponent(branch)}`;
+
+        const resp = await fetch(listUrl, {
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json'
+          }
+        });
+
+        if (!resp.ok) {
+          throw new Error(`Could not read ${folder}/json (${resp.status})`);
+        }
+
+        const files = await resp.json();
+        const jsonFiles = Array.isArray(files) ? files.filter(f => f.name.endsWith('.json')) : [];
+
+        if (!jsonFiles.length) {
+          showToast('No JSON submissions found in GitHub Drive yet.', true);
+          return;
+        }
+
+        const loaded = await Promise.all(
+          jsonFiles.map(async f => {
+            const fileResp = await fetch(f.url, {
+              headers: {
+                Authorization: `Bearer ${cfg.token}`,
+                Accept: 'application/vnd.github.raw+json'
+              }
+            });
+            return fileResp.ok ? fileResp.json() : null;
+          })
+        );
+
+        let count = 0;
+        loaded.forEach(item => {
+          if (item && item.answers) {
+            classSubmissions.push(item);
+            count++;
+          }
+        });
+
+        updateClassBadgeAndChips();
+        renderAllFourWordClouds();
+        showToast(`Loaded ${count} submission(s) from GitHub Drive!`);
+      } catch (err) {
+        showToast(`GitHub fetch failed: ${err.message}`, true);
+      }
+    }
+
+    function exportMergedClassJSON() {
+      if (!classSubmissions.length) {
+        showToast('No class submissions available to export.', true);
+        return;
+      }
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalSubmissions: classSubmissions.length,
+        submissions: classSubmissions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.download = `AutumnThoughts_MergedClass_${classSubmissions.length}Works.json`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast(`Exported merged JSON (${classSubmissions.length} works)!`);
+    }
+
+    // English Word Frequency Extractor with Stopword Filtering
+    const ENGLISH_STOPWORDS = new Set([
+      'the', 'and', 'to', 'of', 'a', 'in', 'is', 'that', 'for', 'it', 'as', 'was', 'with',
+      'on', 'are', 'be', 'this', 'by', 'an', 'at', 'from', 'or', 'have', 'not', 'but', 'what',
+      'all', 'were', 'we', 'when', 'your', 'can', 'said', 'there', 'use', 'each', 'which',
+      'she', 'do', 'how', 'their', 'if', 'will', 'up', 'other', 'about', 'out', 'many', 'then',
+      'them', 'these', 'so', 'some', 'her', 'would', 'make', 'like', 'him', 'into', 'time',
+      'has', 'look', 'two', 'more', 'go', 'see', 'no', 'way', 'could', 'my', 'than', 'first',
+      'been', 'call', 'who', 'its', 'now', 'find', 'long', 'down', 'day', 'did', 'get', 'come',
+      'made', 'may', 'part', 'over', 'such', 'through', 'just', 'where', 'most', 'know', 'also',
+      'after', 'back', 'only', 'very', 'still', 'even', 'feel', 'feels', 'feeling', 'scene',
+      'act', 'poem', 'imagery', 'image', 'images', 'shows', 'show', 'showing', 'makes', 'toward',
+      'towards', 'upon', 'around', 'beneath', 'into', 'without', 'within', 'between', 'across'
+    ]);
+
+    function extractEnglishWordFreq(textArray) {
+      const freq = {};
+      const joined = textArray.join(' ').toLowerCase();
+      const tokens = joined.match(/[a-z]{3,}/g) || [];
+      tokens.forEach(word => {
+        if (!ENGLISH_STOPWORDS.has(word)) {
+          freq[word] = (freq[word] || 0) + 1;
+        }
+      });
+      return freq;
+    }
+
+    function renderAllFourWordClouds() {
+      const actKeyMap = {
+        1: ['kuten', 'laoshu', 'hunya', 'scene1_overall'],
+        2: ['xiaoqiao', 'liushui', 'renjia', 'scene2_overall'],
+        3: ['gudao', 'xifeng', 'shouma', 'scene3_overall'],
+        4: ['xiyang', 'duanchang', 'scene4_overall']
+      };
+
+      const palettes = {
+        1: ['#2B2118', '#5C4026', '#8C6D46', '#6E5744', '#4A3B2D'],
+        2: ['#2D453B', '#4A6B5D', '#385347', '#5E8272', '#2B2118'],
+        3: ['#7F4F24', '#9C6644', '#6E421D', '#B07D56', '#3E3228'],
+        4: ['#7A3528', '#8C4A3C', '#5E2419', '#A85A4B', '#2B2118']
+      };
+
+      for (let actId = 1; actId <= 4; actId++) {
+        const keys = actKeyMap[actId];
+        const texts = [];
+        classSubmissions.forEach(sub => {
+          if (sub && sub.answers) {
+            keys.forEach(k => {
+              if (sub.answers[k]) texts.push(sub.answers[k]);
+            });
+          }
+        });
+
+        const freqMap = extractEnglishWordFreq(texts);
+        const entries = Object.entries(freqMap).sort((a, b) => b[1] - a[1]).slice(0, 65);
+        document.getElementById(`wc-count-${actId}`).textContent = `${entries.length} terms`;
+
+        const canvas = document.getElementById(`wc-canvas-${actId}`);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#FCF9F2';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (entries.length === 0) {
+          ctx.fillStyle = '#8C7A68';
+          ctx.font = 'italic 15px "Cormorant Garamond", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`No keywords collected yet for Act ${actId}`, canvas.width / 2, canvas.height / 2);
+          continue;
+        }
+
+        const maxCount = entries[0][1];
+        const list = entries.map(([word, count]) => {
+          const normalized = 15 + Math.round((count / maxCount) * 34);
+          return [word, normalized];
+        });
+
+        const palette = palettes[actId];
+        if (window.WordCloud) {
+          WordCloud(canvas, {
+            list,
+            gridSize: 8,
+            weightFactor: 1,
+            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontWeight: 'bold',
+            color: () => palette[Math.floor(Math.random() * palette.length)],
+            rotateRatio: 0.25,
+            rotationSteps: 2,
+            backgroundColor: '#FCF9F2',
+            shrinkToFit: true
+          });
+        }
+      }
+    }
+
+    // 15 Rich English Sample Student Works
+    function loadSampleClassData() {
+      const sampleWorks = [
+        {
+          student: { id: '801-01', name: 'Emily Chen' },
+          answers: {
+            kuten: 'Dry withered vines coiled around lifeless bark, evoking suffocation and decay.',
+            laoshu: 'Gnarled ancient trees stripped of autumn leaves, standing gaunt and silent.',
+            hunya: 'Dusk crows circling bare branches, crying softly as twilight deepens.',
+            scene1_overall: 'Bleak desolation and lifeless stillness set a somber autumn mood.',
+            xiaoqiao: 'A quaint wooden bridge arching over peaceful village waters.',
+            liushui: 'Gentle stream flowing calmly, steady and unburdened by sorrow.',
+            renjia: 'Warm cottages glowing with evening lanterns and fragrant cooking smoke.',
+            scene2_overall: 'Cozy domestic warmth heightens the outsider’s acute homesickness.',
+            gudao: 'An endless ancient dirt road worn by generations of lonely travelers.',
+            xifeng: 'Biting west wind chilling the bones and rustling dry autumn weeds.',
+            shouma: 'A gaunt exhausted horse trudging slowly under heavy travel fatigue.',
+            scene3_overall: 'Relentless wind and endless road convey grueling solitary wandering.',
+            xiyang: 'Setting sun sinking west, draining the last warmth from the sky.',
+            duanchang: 'A heartbroken exile stranded at world’s end with no return in sight.',
+            scene4_overall: 'Fading sunset and boundless distance crystallize deep homesick grief.'
+          }
+        },
+        {
+          student: { id: '801-02', name: 'Liam Lin' },
+          answers: {
+            kuten: 'Tangled brittle vines clinging tightly to dead wood, symbolizing emotional restraint.',
+            laoshu: 'Weathered old trees enduring harsh seasons in solitary silence.',
+            hunya: 'Black crows returning to roost at dusk, reminding travelers of home.',
+            scene1_overall: 'Somber twilight decay creates an immediate sense of isolation.',
+            xiaoqiao: 'Small stone bridge connecting quiet rural pathways.',
+            liushui: 'Clear creek murmuring peacefully through the tranquil hamlet.',
+            renjia: 'Welcoming family homes radiating shelter, reunion, and comfort.',
+            scene2_overall: 'Peaceful village harmony contrasts sharply with the wanderer’s exile.',
+            gudao: 'Remote ancient trail stretching endlessly across barren hills.',
+            xifeng: 'Cold autumn west wind blowing fiercely against the traveler.',
+            shouma: 'Thin weary horse struggling forward with drooping head.',
+            scene3_overall: 'Physical exhaustion and bleak weather mirror inner despair.',
+            xiyang: 'Dying sunlight dipping below the distant western horizon.',
+            duanchang: 'Heartbroken wanderer overwhelmed by longing at the edge of the earth.',
+            scene4_overall: 'Culmination of loneliness, fading time, and poignant nostalgia.'
+          }
+        },
+        {
+          student: { id: '801-03', name: 'Chloe Wang' },
+          answers: {
+            kuten: 'Parched vines twisted like memories of a distant homeland.',
+            laoshu: 'Hollow ancient trees silhouetted against a fading autumn sky.',
+            hunya: 'Evening crows gathering in bare boughs with mournful calls.',
+            scene1_overall: 'Stark lifelessness and dusk gloom evoke profound solitude.',
+            xiaoqiao: 'Delicate arch bridge symbolizing human connection and stability.',
+            liushui: 'Smooth flowing stream bringing gentle life to the countryside.',
+            renjia: 'Snug cottages lit by warm hearth fires at suppertime.',
+            scene2_overall: 'Joyful domestic serenity intensifies the traveler’s painful alienation.',
+            gudao: 'Dusty ancient road disappearing into misty wilderness.',
+            xifeng: 'Sharp west wind whipping dry grass and tattered travel robes.',
+            shouma: 'Emaciated horse plodding step by weary step.',
+            scene3_overall: 'Harsh wind and endless distance emphasize drift and hardship.',
+            xiyang: 'Crimson sunset fading into dusk, signaling another homeless night.',
+            duanchang: 'Grief-stricken traveler gazing toward an unreachable home.',
+            scene4_overall: 'Ultimate expression of exile sorrow and unfulfilled longing.'
+          }
+        },
+        {
+          student: { id: '801-04', name: 'Noah Wu' },
+          answers: {
+            kuten: 'Lifeless vines wrapped tightly around decaying timber.',
+            laoshu: 'Centuries-old trees standing bare, stoic, and forsaken.',
+            hunya: 'Crows perched in twilight shadows, accentuating silence.',
+            scene1_overall: 'A frozen tableau of autumn bleakness and desolation.',
+            xiaoqiao: 'Simple village bridge linking two quiet banks.',
+            liushui: 'Tranquil brook gliding effortlessly past the settlement.',
+            renjia: 'Humble homes filled with family laughter and warm candlelight.',
+            scene2_overall: 'Tender human warmth sharpens the sting of wandering alone.',
+            gudao: 'Desolate historic road devoid of companions or shelter.',
+            xifeng: 'Frigid west wind sweeping across open autumn plains.',
+            shouma: 'Gaunt, underfed steed weary from endless miles.',
+            scene3_overall: 'Cold, hunger, and unending travel weigh down the exile.',
+            xiyang: 'Low setting sun casting long melancholic shadows.',
+            duanchang: 'Heartbroken traveler stranded far beyond familiar horizons.',
+            scene4_overall: 'Poignant synthesis of fleeting time and boundless separation.'
+          }
+        },
+        {
+          student: { id: '801-05', name: 'Ava Chang' },
+          answers: {
+            kuten: 'Withered vines clinging desperately to gnarled bark.',
+            laoshu: 'Aged leafless trees bearing scars of countless winters.',
+            hunya: 'Dusk crows flying homeward through hazy amber air.',
+            scene1_overall: 'Melancholy twilight stillness sets a desolate emotional tone.',
+            xiaoqiao: 'Charming footbridge arching gently over clear water.',
+            liushui: 'Sparkling stream flowing softly beside quiet dwellings.',
+            renjia: 'Peaceful cottages with curling smoke and warm hospitality.',
+            scene2_overall: 'Warmth of belonging highlights the wanderer’s rootlessness.',
+            gudao: 'Solitary ancient path winding endlessly westward.',
+            xifeng: 'Gusty west wind scattering withered leaves across the trail.',
+            shouma: 'Tired gaunt horse sharing its rider’s silent endurance.',
+            scene3_overall: 'Bleak travel conditions deepen feelings of isolation.',
+            xiyang: 'Sunset sinking rapidly, bringing cold nightfall.',
+            duanchang: 'Heartbroken traveler at world’s end aching for home.',
+            scene4_overall: 'Deep emotional climax of homesickness and existential solitude.'
+          }
+        },
+        {
+          student: { id: '801-06', name: 'Ethan Tsai' },
+          answers: {
+            kuten: 'Dry brittle tendrils strangling old branches in autumn chill.',
+            laoshu: 'Gaunt ancient trees standing like silent witnesses to sorrow.',
+            hunya: 'Black crows settling into dark branches at sundown.',
+            scene1_overall: 'Desolate wilderness imagery creates immediate pathos.',
+            xiaoqiao: 'Rustic bridge uniting a close-knit village community.',
+            liushui: 'Pure stream rippling quietly through peaceful fields.',
+            renjia: 'Cozy homes glowing warmly against the cooling dusk.',
+            scene2_overall: 'Idyllic harmony serves as a bittersweet foil to exile.',
+            gudao: 'Forgotten ancient road stretching toward distant mountains.',
+            xifeng: 'Piercing west wind howling across barren earth.',
+            shouma: 'Lean, exhausted horse trudging relentlessly onward.',
+            scene3_overall: 'Weary journey through cold wind conveys deep vulnerability.',
+            xiyang: 'Western sunset extinguishing the final glow of day.',
+            duanchang: 'Devastated traveler far from family and homeland.',
+            scene4_overall: 'Converging time and distance produce overwhelming grief.'
+          }
+        },
+        {
+          student: { id: '801-07', name: 'Mia Huang' },
+          answers: {
+            kuten: 'Withered vines symbolizing tangled grief and lost vitality.',
+            laoshu: 'Old barren trees standing lonely in fading daylight.',
+            hunya: 'Dusk crows calling mournfully as shadows lengthen.',
+            scene1_overall: 'Quiet bleakness evokes a heavy, somber mood.',
+            xiaoqiao: 'Small bridge leading directly to warm village doors.',
+            liushui: 'Calm flowing stream reflecting soft twilight hues.',
+            renjia: 'Intimate cottages radiating security, warmth, and kinship.',
+            scene2_overall: 'Contrast between cozy homes and lonely road intensifies sorrow.',
+            gudao: 'Weathered ancient road with no end in sight.',
+            xifeng: 'Chilly west wind blowing relentlessly against the traveler.',
+            shouma: 'Gaunt horse bowing its head against the autumn gale.',
+            scene3_overall: 'Hardship, chill, and fatigue dominate the traveler’s plight.',
+            xiyang: 'Setting sun sinking west in dramatic melancholic splendor.',
+            duanchang: 'Heartbroken soul stranded at the ends of the earth.',
+            scene4_overall: 'Timeless portrait of autumn nostalgia and lonely wandering.'
+          }
+        },
+        {
+          student: { id: '801-08', name: 'Lucas Yang' },
+          answers: {
+            kuten: 'Coiled dry vines gripping lifeless wood in autumn twilight.',
+            laoshu: 'Weathered old trees stripped bare by seasonal decay.',
+            hunya: 'Crows returning to nests at dusk while the wanderer cannot.',
+            scene1_overall: 'Desolate dusk setting establishes profound loneliness.',
+            xiaoqiao: 'Wooden bridge spanning a gentle, clear brook.',
+            liushui: 'Steady flowing water symbolizing peaceful continuity.',
+            renjia: 'Warm cottages filled with evening light and family comfort.',
+            scene2_overall: 'Peaceful sanctuary accentuates the traveler’s exclusion.',
+            gudao: 'Long ancient road cutting through empty autumn plains.',
+            xifeng: 'Cold west wind rustling dry grass and chilling the skin.',
+            shouma: 'Thin weary horse plodding slowly into the wind.',
+            scene3_overall: 'Arduous wandering and bleak weather amplify despair.',
+            xiyang: 'Sinking sun marking another day lost far from home.',
+            duanchang: 'Heartbroken traveler gazing endlessly toward home.',
+            scene4_overall: 'Powerful emotional resolution of separation and longing.'
+          }
+        },
+        {
+          student: { id: '801-09', name: 'Grace Hsu' },
+          answers: {
+            kuten: 'Withered vines wrapped tightly around aged bark like lingering sorrow.',
+            laoshu: 'Ancient gnarled trees standing solitary against gray dusk.',
+            hunya: 'Dusk crows perched silently in skeletal branches.',
+            scene1_overall: 'Bleak silence and decay evoke deep autumn melancholy.',
+            xiaoqiao: 'Small arch bridge curving gracefully over clear water.',
+            liushui: 'Gentle stream murmuring softly beside peaceful homes.',
+            renjia: 'Warm rural cottages glowing with welcoming hearth light.',
+            scene2_overall: 'Tender domestic bliss makes the exile’s loneliness sharper.',
+            gudao: 'Endless ancient road worn smooth by centuries of travel.',
+            xifeng: 'Harsh west wind sweeping coldly across the wasteland.',
+            shouma: 'Gaunt exhausted horse enduring the long, bleak trek.',
+            scene3_overall: 'Cold wind and exhaustion reflect inner spiritual weariness.',
+            xiyang: 'Setting sun fading behind distant western ridges.',
+            duanchang: 'Heartbroken wanderer isolated at world’s end.',
+            scene4_overall: 'Masterful synthesis of scenery and acute homesick grief.'
+          }
+        },
+        {
+          student: { id: '801-10', name: 'Daniel Kuo' },
+          answers: {
+            kuten: 'Dry lifeless vines clinging to rough old tree trunks.',
+            laoshu: 'Solitary old trees weathered by wind and time.',
+            hunya: 'Crows circling at dusk before settling into warm nests.',
+            scene1_overall: 'Stark autumn imagery builds an atmosphere of desolation.',
+            xiaoqiao: 'Simple stone bridge linking quiet village lanes.',
+            liushui: 'Clear flowing stream meandering calmly past cottages.',
+            renjia: 'Cozy family homes emitting soft light and dinner smoke.',
+            scene2_overall: 'Warm village life highlights the pain of being far from home.',
+            gudao: 'Remote ancient trail stretching across desolate terrain.',
+            xifeng: 'Biting west wind blowing dry leaves and dust.',
+            shouma: 'Emaciated horse walking slowly with heavy fatigue.',
+            scene3_overall: 'Lonely road and chilly wind convey relentless hardship.',
+            xiyang: 'Setting sun dipping low, casting warm amber over cold earth.',
+            duanchang: 'Heartbroken traveler consumed by homesickness at world’s end.',
+            scene4_overall: 'Final couplet unlocks the deep emotional grief behind all nine images.'
+          }
+        },
+        {
+          student: { id: '801-11', name: 'Hannah Liu' },
+          answers: {
+            kuten: 'Brittle withered vines entangled around bare branches.',
+            laoshu: 'Ancient trees standing gaunt and motionless in twilight.',
+            hunya: 'Dusk crows crying softly as night approaches.',
+            scene1_overall: 'Somber stillness and decay evoke quiet despair.',
+            xiaoqiao: 'Quaint small bridge arching over a serene stream.',
+            liushui: 'Gentle flowing water bringing calm rhythm to the village.',
+            renjia: 'Warm cottages symbolizing love, shelter, and family reunion.',
+            scene2_overall: 'Stark emotional contrast between village warmth and lonely exile.',
+            gudao: 'Ancient winding road extending endlessly into the distance.',
+            xifeng: 'Cold autumn west wind piercing through thin clothing.',
+            shouma: 'Gaunt weary horse trudging faithfully alongside its master.',
+            scene3_overall: 'Exhaustion, chill, and endless distance deepen solitude.',
+            xiyang: 'Dying sun sinking west at the close of day.',
+            duanchang: 'Heartbroken traveler stranded far from loved ones.',
+            scene4_overall: 'Poignant culmination of autumn sorrow and boundless longing.'
+          }
+        },
+        {
+          student: { id: '801-12', name: 'Owen Cheng' },
+          answers: {
+            kuten: 'Tangled dry vines gripping old wood without a hint of green.',
+            laoshu: 'Gnarled old trees silhouetted starkly against dusk.',
+            hunya: 'Black crows perched in bare limbs under a dim sky.',
+            scene1_overall: 'Lifeless twilight atmosphere establishes deep melancholy.',
+            xiaoqiao: 'Small bridge connecting peaceful riverside neighbors.',
+            liushui: 'Clear stream gliding smoothly past humble dwellings.',
+            renjia: 'Welcoming cottages glowing warmly in the gathering dark.',
+            scene2_overall: 'Domestic comfort acts as a poignant foil to rootless wandering.',
+            gudao: 'Lonely ancient road stretching across vast empty plains.',
+            xifeng: 'Sharp west wind whipping dried reeds along the path.',
+            shouma: 'Thin tired horse plodding slowly through the chill.',
+            scene3_overall: 'Bleak journey and bitter wind mirror emotional fatigue.',
+            xiyang: 'Setting sun sinking west in quiet melancholic beauty.',
+            duanchang: 'Heartbroken wanderer aching for home at world’s end.',
+            scene4_overall: 'Fading daylight and immense distance crystallize profound grief.'
+          }
+        },
+        {
+          student: { id: '801-13', name: 'Grace Zhou' },
+          answers: {
+            kuten: 'Withered vines coiled tightly like unresolved longing.',
+            laoshu: 'Weathered ancient trees enduring lonely autumn twilight.',
+            hunya: 'Dusk crows returning home while the traveler remains adrift.',
+            scene1_overall: 'Desolate dusk imagery evokes quiet, heavy sadness.',
+            xiaoqiao: 'Delicate village bridge spanning clear rippling water.',
+            liushui: 'Tranquil stream flowing steadily past cozy homes.',
+            renjia: 'Warm cottages radiating family intimacy and peace.',
+            scene2_overall: 'Contrast with happy households deepens the wanderer’s ache.',
+            gudao: 'Dusty ancient road winding endlessly toward the horizon.',
+            xifeng: 'Chilly west wind sweeping relentlessly across the trail.',
+            shouma: 'Gaunt exhausted horse struggling onward in twilight.',
+            scene3_overall: 'Harsh weather and endless road underscore lonely endurance.',
+            xiyang: 'Low setting sun draining warmth from the autumn sky.',
+            duanchang: 'Heartbroken traveler overwhelmed by exile at world’s end.',
+            scene4_overall: 'Unforgettable expression of homesickness, solitude, and passing time.'
+          }
+        },
+        {
+          student: { id: '801-14', name: 'Ryan Yeh' },
+          answers: {
+            kuten: 'Dry withered vines clinging to lifeless branches at sundown.',
+            laoshu: 'Old barren trees standing silent in the fading light.',
+            hunya: 'Dusk crows settling into nests as cold night falls.',
+            scene1_overall: 'Bleak, motionless scenery creates immediate autumn sorrow.',
+            xiaoqiao: 'Small rustic bridge linking quiet village homes.',
+            liushui: 'Gentle stream flowing calmly beneath the wooden arch.',
+            renjia: 'Cozy cottages lit with warm lanterns and evening smoke.',
+            scene2_overall: 'Peaceful rural warmth highlights the traveler’s isolation.',
+            gudao: 'Long ancient road devoid of fellow travelers.',
+            xifeng: 'Biting west wind chilling the wanderer to the bone.',
+            shouma: 'Gaunt weary horse walking slowly with bowed head.',
+            scene3_overall: 'Physical weariness and cold wind amplify loneliness.',
+            xiyang: 'Setting sun sinking west, leaving the traveler in twilight.',
+            duanchang: 'Heartbroken exile stranded far from home at world’s end.',
+            scene4_overall: 'Powerful emotional synthesis of longing, distance, and grief.'
+          }
+        },
+        {
+          student: { id: '801-15', name: 'Zoe Pan' },
+          answers: {
+            kuten: 'Withered vines twisted around ancient bark in bleak autumn air.',
+            laoshu: 'Gnarled old trees stripped of foliage, standing gaunt and still.',
+            hunya: 'Black crows circling at dusk with lonely, echoing cries.',
+            scene1_overall: 'Stark desolation sets a deeply melancholic opening mood.',
+            xiaoqiao: 'Humble bridge arching peacefully over flowing water.',
+            liushui: 'Clear stream gliding softly through a serene hamlet.',
+            renjia: 'Warm cottages glowing with comfort, kinship, and belonging.',
+            scene2_overall: 'Witnessing domestic warmth intensifies the exile’s homesick pain.',
+            gudao: 'Endless ancient road stretching across barren autumn earth.',
+            xifeng: 'Cold west wind blowing dry grass across the lonely path.',
+            shouma: 'Emaciated horse trudging slowly under endless travel fatigue.',
+            scene3_overall: 'Relentless wind and endless road convey deep solitary hardship.',
+            xiyang: 'Setting sun sinking west as twilight envelops the horizon.',
+            duanchang: 'Heartbroken traveler standing at world’s end, longing for home.',
+            scene4_overall: 'All imagery converges into timeless, poignant autumn homesickness.'
+          }
+        }
+      ];
+
+      classSubmissions = sampleWorks.map(item => ({
+        edition: 'Full_English_Edition_Sample',
+        poem: 'Autumn Thoughts (Tian Jing Sha) - Ma Zhiyuan',
+        submittedAt: new Date().toISOString(),
+        student: item.student,
+        answers: item.answers
+      }));
+
+      updateClassBadgeAndChips();
+      renderAllFourWordClouds();
+      showToast('Loaded 15 sample student reflections into the 4-Act Word Cloud!');
+    }
+
+    // =========================================================================
+    // 11. UTILITIES (TOAST & HTML ESCAPE)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-message');
+
+      msgEl.textContent = message;
+      icon.className = isError
+        ? 'fa-solid fa-triangle-exclamation text-[#F4A261]'
+        : 'fa-solid fa-circle-check text-[#74C69D]';
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
